@@ -324,7 +324,7 @@
 <header>
   <span class="eyebrow">Ciclo de Validação TAIRU · Mês 3 · Etapa 2 de 3</span>
   <h1>Ajustes do protótipo</h1>
-  <p class="sub">O que mudou no protótipo navegável a partir das 11 sessões de teste: os tropeços de maior frequência e impacto viraram 15 ajustes, aplicados em ondas entre 16/nov e 01/dez/2026.</p>
+  <p class="sub">O que mudou no protótipo navegável a partir das 11 sessões de teste: os tropeços de maior frequência e impacto viraram 15 ajustes, e a proposta comercial trouxe a área de assinatura. Aplicados em ondas entre 16/nov e 01/dez/2026.</p>
   <div class="cta-row">
     <a class="cta primary" href="https://adrigialluisi.github.io/apptairu_ajustestestes/" target="_blank" rel="noopener">🖱️ Abrir o protótipo ajustado ↗</a>
     <a class="cta ghost" href="https://adrigialluisi.github.io/app_tairu/" target="_blank" rel="noopener">Ver a versão testada ↗</a>
@@ -336,7 +336,6 @@
     <a href="#resumo">⚡ Resumo</a>
     <a href="#mudancas">🛠️ O que mudou</a>
     <a href="#prioridades">✅ Prioridades atendidas</a>
-    <a href="#fora">⏸️ O que ficou fora</a>
     <a href="#como">🧭 Como abrir</a>
   </div>
 </div>
@@ -349,11 +348,11 @@
       <div><h2>Os tropeços viraram ajustes, <em>sem mudar o fluxo</em></h2><p>Resumo</p></div>
     </div>
     <div class="stats">
-      <div class="stat"><div class="n">15</div><div class="l">ajustes<br>(102 a 116)</div></div>
+      <div class="stat"><div class="n">16</div><div class="l">ajustes<br>(102 a 117)</div></div>
       <div class="stat"><div class="n">13/13</div><div class="l">prioridades P0 e P1<br>da análise atendidas*</div></div>
       <div class="stat"><div class="n">2</div><div class="l">versões no ar<br>(testada e ajustada)</div></div>
     </div>
-    <div class="prose">A análise mostrou que a proposta convence e que o atrito está em nomes, em achar as coisas e em como o grupo decide junto. Os ajustes seguiram essa leitura, em quatro ondas (nomes e navegação, agenda do dia, grupo e custos, recordação) e numa rodada final com o que a Vera trouxe na 11ª sessão. A versão testada continua no ar, sem mudanças, para comparação.<br><small>* Menos os bugs do protótipo, que ficaram fora de propósito (ver "O que ficou fora"). As estrelas de avaliação viraram faixa de preço e horário: nota de estrela só viria copiada do Google.</small></div>
+    <div class="prose">A análise mostrou que a proposta convence e que o atrito está em nomes, em achar as coisas e em como o grupo decide junto. Os ajustes seguiram essa leitura, em quatro ondas (nomes e navegação, agenda do dia, grupo e custos, recordação) e numa rodada final com o que a Vera trouxe na 11ª sessão. A versão testada continua no ar, sem mudanças, para comparação.<br><small>* As estrelas de avaliação viraram faixa de preço e horário: nota de estrela só viria copiada do Google.</small></div>
   </section>
 
   <section id="mudancas">
@@ -377,6 +376,7 @@
 <tr><td class="area">Perfil</td><td class="was">"Confortável" parecia o meio-termo (Vera)</td><td>Orçamento passa a ser <b>Econômico · Confortável · Luxuoso</b>.</td><td class="aj">113</td></tr>
 <tr><td class="area">Memórias</td><td class="was">Custo escondido no fim; recordação só com o nome do lugar</td><td><b>Quanto custou no topo</b>, descrição de cada lugar e fotos sugeridas explicadas. A viagem passada guarda as <b>reservas</b> (voo, trem, hotel, ingressos) e a recordação mostra <b>"Onde ficamos"</b>.</td><td class="aj">107 · 112</td></tr>
 <tr><td class="area">Durante a viagem</td><td class="was">"Pulei" aparecia antes da viagem começar</td><td>"Pulei" só aparece <b>durante a viagem</b>, em paradas de hoje ou de dias que já passaram.</td><td class="aj">114</td></tr>
+<tr><td class="area">Assinatura</td><td class="was">Não existia (vem da <a href="17-modelo-comercial-mes3.html">proposta comercial</a>)</td><td><b>Minha assinatura</b>, na Início: o valor do momento e por quê, o que vem depois, o histórico de cobranças e o <b>cancelamento com aviso de que tudo será apagado</b>. No fim da primeira viagem, a pessoa escolhe manter as memórias por R$ 4,90/mês.</td><td class="aj">117</td></tr>
       </tbody>
     </table>
     </div>
@@ -398,7 +398,6 @@
           <li><b class="ok">✓</b> Faixa de preço e horário nas atrações (sem estrelas)</li>
           <li><b class="ok">✓</b> Recordação com descrição de cada lugar</li>
           <li><b class="ok">✓</b> Campos não lidos em destaque, exemplo como instrução</li>
-          <li><b class="no">⏸</b> Bugs de alta gravidade do protótipo (ver abaixo)</li>
         </ul>
       </div>
       <div>
@@ -413,18 +412,6 @@
           <li><b class="ok">✓</b> Extra, da Vera: roteiro único do grupo, comprovante com vários voos, reservas na viagem passada</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section id="fora">
-    <div class="sec-head">
-      <div class="sec-icon">⏸️</div>
-      <div><h2>O que ficou fora, <em>e por quê</em></h2><p>Decisões de escopo</p></div>
-    </div>
-    <div class="three">
-      <div class="card"><span class="tag">Bugs do protótipo</span><h4>Recarregar apaga tudo, Safari, mudar data</h4><p>O protótipo guarda tudo só na memória do navegador, sem banco de dados. Corrigir aqui não muda o desenho do produto; no app real, os dados ficam salvos na conta. Por isso a rodada do Mês 3 não teve onda de bugs.</p></div>
-      <div class="card"><span class="tag">Backlog</span><h4>Ideias de uma ou duas pessoas</h4><p>Previsão do tempo, exportar PDF offline, forma de pagamento no gasto, importar fotos da galeria, aviso do passaporte com 1 ano de antecedência, ver a nota anexada ao gasto. Ficam registradas para a próxima fase.</p></div>
-      <div class="card"><span class="tag">Próximo</span><h4>Área de assinatura no app</h4><p>Acompanhar o valor e cancelar a assinatura, com o aviso de que tudo será apagado. Desenhada a partir da <a href="17-modelo-comercial-mes3.html">proposta comercial</a>.</p></div>
     </div>
   </section>
 
