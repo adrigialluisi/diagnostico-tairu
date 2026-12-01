@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajustes do protótipo — Mês 3 | TAIRU</title>
+<style>
+  :root{
+    --bg-top:#F2D9B7;
+    --bg-mid:#DCCCAE;
+    --bg-low:#A7BBB4;
+    --bg-bottom:#4F6C72;
+    --accent:#9C2B44;
+    --accent-2:#C4526B;
+    --accent-soft:#F4DCDF;
+    --card:#F7F0E4;
+    --card-border:#E1D3B8;
+    --text:#2B2A2E;
+    --muted:#7A7468;
+    --good:#3F6B4A;
+    --warn:#A67C1C;
+    --bad:#A02E3C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,var(--bg-top) 0%, var(--bg-mid) 32%, var(--bg-low) 66%, var(--bg-bottom) 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    padding:0 0 90px 0;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+  .site-nav{
+    position:sticky;top:0;z-index:300;background:#3B3630F0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 20px;font-size:12.5px;
+  }
+  .site-nav > a{color:#F2D9B7;text-decoration:none;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid #F2D9B733;white-space:nowrap;}
+  .site-nav > a:hover{background:#F2D9B722;}
+  .site-nav > a.current{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .nav-dropdown{position:relative;}
+  .nav-dropdown-btn{background:none;color:#F2D9B7;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid #F2D9B733;white-space:nowrap;font-size:12.5px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+  .nav-dropdown-btn:hover{background:#F2D9B722;}
+  .nav-dropdown-btn.current{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .nav-dropdown-btn .car{font-size:9px;transition:transform .15s ease;}
+  .nav-dropdown.open .nav-dropdown-btn .car{transform:rotate(180deg);}
+  .nav-dropdown-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#2E2A25F5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #F2D9B733;border-radius:14px;padding:8px;display:none;flex-direction:column;gap:2px;min-width:250px;box-shadow:0 14px 30px #00000038;z-index:310;}
+  .nav-dropdown.open .nav-dropdown-menu{display:flex;}
+  .nav-dropdown-menu a{color:#F2D9B7;text-decoration:none;font-weight:600;padding:9px 12px;border-radius:9px;font-size:12.5px;white-space:nowrap;display:block;}
+  .nav-dropdown-menu a:hover{background:#F2D9B722;}
+  .nav-dropdown-menu a.current{background:var(--accent);color:#fff;font-weight:700;}
+  .site-nav .sep{color:#F2D9B766;}
+
+  header{padding:52px 32px 30px;text-align:center;}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:2px;font-weight:800;
+    color:var(--accent);text-transform:uppercase;margin-bottom:16px;
+    padding:7px 16px;border:1.5px solid var(--accent);border-radius:999px;background:#FFFFFFAA;
+  }
+  h1{font-size:36px;margin:0 0 12px;color:#242229;font-weight:800;letter-spacing:-0.5px;}
+  header p.sub{color:#463F3A;font-size:15.5px;max-width:780px;margin:0 auto;line-height:1.6;}
+  .dl-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;background:#FFFFFFCC;border:1.5px solid var(--accent);padding:8px 16px;border-radius:999px;}
+  .dl-link:hover{background:var(--accent);color:#fff;}
+
+  .toc-bar{
+    position:sticky;top:42px;z-index:100;margin-top:28px;
+    background:#EFE3CCE6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--card-border);box-shadow:0 4px 14px #00000014;
+  }
+  .toc{max-width:1000px;margin:0 auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .toc a{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;background:#FFFFFFCC;border:1.5px solid var(--card-border);padding:7px 14px;border-radius:999px;}
+  .toc a:hover{border-color:var(--accent);}
+
+  section{margin:52px 0;scroll-margin-top:110px;}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .sec-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#FFFFFF;border:2px solid var(--accent);flex-shrink:0;}
+  .sec-head h2{font-size:22px;margin:0;color:#242229;}
+  .sec-head p{margin:2px 0 0;font-size:13px;color:var(--muted);}
+
+  .prose{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:18px 22px;font-size:13.5px;line-height:1.65;color:#3B3630;margin-bottom:14px;}
+
+  .placar-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px;}
+  .placar-stat{flex:1 1 150px;background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:16px 18px;text-align:center;box-shadow:0 2px 8px #00000010;}
+  .placar-stat .n{font-size:24px;font-weight:900;color:var(--accent);}
+  .placar-stat .l{font-size:10.5px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.4px;line-height:1.4;}
+
+  .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--card-border);box-shadow:0 2px 8px #00000010;margin-bottom:8px;}
+  table.data-table{width:100%;border-collapse:collapse;background:var(--card);min-width:640px;}
+  .data-table th{background:var(--accent);color:#fff;text-align:left;padding:11px 14px;font-size:11px;text-transform:uppercase;letter-spacing:0.4px;white-space:nowrap;}
+  .data-table td{padding:10px 14px;font-size:12.5px;line-height:1.5;color:#3B3630;border-top:1px solid var(--card-border);vertical-align:top;}
+  .data-table tr:nth-child(even) td{background:#FFFFFF77;}
+
+  .pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;}
+  .pill.revisto{background:#4A87CC1A;color:#2E5C8A;border:1px solid #4A87CC55;}
+  .pill.modificado{background:#A67C1C1A;color:var(--warn);border:1px solid #A67C1C55;}
+  .pill.novo{background:#3F6B4A1A;color:var(--good);border:1px solid #3F6B4A55;}
+
+  .pattern-list{display:flex;flex-direction:column;gap:12px;margin-bottom:8px;}
+  .pattern-item{display:flex;gap:14px;background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:14px 18px;align-items:flex-start;}
+  .pattern-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .pattern-item.diverge .pattern-num{background:var(--bad);}
+  .pattern-item p{margin:0;font-size:13px;line-height:1.55;color:#3B3630;}
+  .pattern-item p b{color:var(--accent);}
+
+  .quote-block{background:#FFFFFFCC;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:14px 18px;margin:10px 0;font-size:13px;line-height:1.6;color:#3B3630;font-style:italic;}
+  .quote-block .attrib{display:block;margin-top:6px;font-style:normal;font-weight:700;color:var(--accent);font-size:11.5px;}
+
+  .conc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .conc-card{background:var(--card);border:1px solid var(--card-border);border-left:4px solid var(--accent);border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px #00000010;}
+  .conc-card .tag{font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;display:block;}
+  .conc-card p{margin:0;font-size:12.5px;line-height:1.55;color:#3B3630;}
+
+  .gate-note{margin-top:14px;background:#FFFFFF;border:1px dashed var(--accent);border-radius:12px;padding:14px 18px;font-size:12.5px;line-height:1.6;color:#3B3630;}
+  .gate-note b{color:var(--bad);}
+  .gate-note.ok b{color:var(--good);}
+
+  .dir-box{background:linear-gradient(135deg,var(--accent-soft),#F7F0E4);border:1.5px solid var(--accent);border-radius:18px;padding:22px 26px;margin-top:18px;}
+  .dir-box .lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--accent);margin-bottom:10px;display:block;}
+  .dir-box ul{margin:0;padding-left:20px;}
+  .dir-box li{font-size:13px;line-height:1.6;color:#242229;margin-bottom:10px;}
+  .dir-box li:last-child{margin-bottom:0;}
+  .dir-box li b{color:var(--accent);}
+
+  .steps3-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;}
+  .steps3-card{flex:1 1 220px;background:var(--card);border:1.5px solid var(--card-border);border-radius:18px;padding:22px;box-shadow:0 2px 8px #00000010;}
+  .steps3-num{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .steps3-card h3{font-size:16px;margin:0 0 6px;color:#242229;}
+  .steps3-card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0;}
+
+  /* fases do fluxo */
+  .fase-head{display:flex;align-items:center;gap:12px;margin:34px 0 16px;}
+  .fase-head .fase-badge{background:var(--accent);color:#fff;font-weight:900;font-size:12px;padding:6px 16px;border-radius:999px;white-space:nowrap;}
+  .fase-head .fase-desc{font-size:12.5px;color:var(--muted);}
+  .fase-head:first-child{margin-top:0;}
+
+  .flow-step{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:20px 24px;margin-bottom:16px;box-shadow:0 2px 10px #00000012;}
+  .flow-step-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;}
+  .flow-step-num{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .flow-step-title{font-size:15.5px;font-weight:800;color:#242229;margin:2px 0 0;}
+  .flow-step-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px;}
+  @media(max-width:760px){.flow-step-body{grid-template-columns:1fr;}}
+  .flow-step-col .lbl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);margin-bottom:6px;display:block;}
+  .flow-step-col p{margin:0;font-size:12.8px;line-height:1.6;color:#3B3630;}
+  .flow-step-col.defesa .lbl{color:var(--good);}
+
+  .fora-list{display:flex;flex-direction:column;gap:10px;}
+  .fora-item{background:var(--card);border:1px solid var(--card-border);border-left:4px solid var(--bad);border-radius:12px;padding:13px 18px;}
+  .fora-item .tt{font-size:13px;font-weight:800;color:var(--bad);margin-bottom:3px;}
+  .fora-item p{margin:0;font-size:12.5px;line-height:1.55;color:#3B3630;}
+
+  footer{max-width:1200px;margin:40px auto 0;padding:0 32px;color:#463F3A;font-size:12.5px;line-height:1.7;border-top:1px solid #ffffff55;padding-top:24px;}
+
+  /* números */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+  .stat{background:#FFFFFF;border:1px solid var(--card-border);border-radius:18px;padding:20px;text-align:center;}
+  .stat .n{font-size:40px;font-weight:900;color:var(--accent);line-height:1;}
+  .stat .l{font-size:11.5px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.4px;line-height:1.4;}
+
+  .parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .part{background:#FFFFFF99;border:1px solid var(--card-border);border-radius:16px;padding:16px 18px;}
+  .part .p{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px;}
+  .part h4{margin:0 0 4px;font-size:14px;color:#242229;}
+  .part p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;}
+
+  /* veredito */
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .vbox{border-radius:20px;padding:22px 24px;}
+  .vbox.ok{background:#3F6B4A12;border:1.5px solid #3F6B4A55;}
+  .vbox.no{background:var(--accent-soft);border:1.5px solid #9C2B4455;}
+  .vbox h3{margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.8px;}
+  .vbox.ok h3{color:var(--good);} .vbox.no h3{color:var(--accent);}
+  .vbox ul{margin:0;padding-left:18px;}
+  .vbox li{font-size:14px;line-height:1.5;margin-bottom:9px;color:#2B2A2E;}
+
+  /* barras */
+  .bars{display:flex;flex-direction:column;gap:12px;}
+  .bar{display:grid;grid-template-columns:260px 1fr 46px;align-items:center;gap:14px;}
+  .bar .lbl{font-size:13.5px;font-weight:700;color:#2B2A2E;line-height:1.3;}
+  .bar .lbl small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;}
+  .bar .track{height:22px;background:#FFFFFF;border:1px solid var(--card-border);border-radius:999px;overflow:hidden;}
+  .bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--good),#6E9A78);}
+  .bar.neg .fill{background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+  .bar .v{font-size:14px;font-weight:900;color:#242229;text-align:right;}
+
+  /* matriz */
+  .matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;}
+  .matrix th{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;padding:6px 4px;text-align:center;white-space:nowrap;}
+  .matrix th.prob{text-align:left;}
+  .matrix td{padding:7px 4px;border-top:1px solid var(--card-border);text-align:center;}
+  .matrix td.prob{text-align:left;font-weight:700;color:#2B2A2E;padding-right:12px;}
+  .matrix td.tot{font-weight:900;color:var(--accent);}
+  .dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--accent);}
+  .dot.half{background:transparent;border:2.5px solid var(--accent);}
+  .dot.none{background:#E9DFCC;width:8px;height:8px;}
+  .legend{margin-top:12px;font-size:11.5px;color:var(--muted);display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+
+  /* cards de tela */
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .card{background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:16px 18px;}
+  .card .tag{font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:6px;}
+  .card.good .tag{color:var(--good);}
+  .card h4{margin:0 0 6px;font-size:14.5px;color:#242229;}
+  .card p{margin:0;font-size:12.8px;line-height:1.5;color:#3B3630;}
+  .stack{display:flex;flex-direction:column;gap:12px;}
+  .quote{background:#FFFFFFCC;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:12px 16px;font-size:13.5px;line-height:1.5;color:#3B3630;font-style:italic;}
+  .quote b{display:block;margin-top:5px;font-style:normal;font-size:11.5px;color:var(--accent);}
+  .names{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .name-opt{background:#FFFFFF;border:1.5px solid var(--card-border);border-radius:14px;padding:12px 16px;min-width:150px;}
+  .name-opt .w{font-size:17px;font-weight:900;color:#242229;}
+  .name-opt .who{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .name-opt.top{border-color:var(--accent);background:var(--accent-soft);}
+
+  /* espectro colaboração */
+  .spectrum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .spec{background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:16px;}
+  .spec .icon{font-size:22px;margin-bottom:6px;}
+  .spec h4{margin:0 0 4px;font-size:14px;}
+  .spec p{margin:0;font-size:12.5px;color:#3B3630;line-height:1.45;}
+  .spec .who{margin-top:8px;font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.4px;}
+
+  /* split compartilhar */
+  .split{display:flex;height:44px;border-radius:12px;overflow:hidden;border:1px solid var(--card-border);margin:8px 0 6px;}
+  .split div{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#fff;}
+
+  /* bugs */
+  .buglist{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .bug{background:#FFFFFF;border:1px solid var(--card-border);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;}
+  .bug h4{margin:0 0 3px;font-size:13.5px;color:#242229;}
+  .bug p{margin:0;font-size:12.3px;color:#3B3630;line-height:1.45;}
+  .sev{float:right;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;}
+  .sev.m{background:var(--warn);}
+
+  /* ideias */
+  .ideas{display:flex;flex-wrap:wrap;gap:10px;}
+  .idea{background:#FFFFFF;border:1.5px solid var(--card-border);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;color:#2B2A2E;}
+  .idea small{font-weight:600;color:var(--muted);margin-left:4px;}
+
+  /* prioridades */
+  .prio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .pcol{border-radius:18px;padding:18px 20px;background:#FFFFFF;border:1px solid var(--card-border);}
+  .pcol .h{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .pcol .b{font-size:12px;font-weight:900;color:#fff;padding:5px 12px;border-radius:999px;}
+  .pcol.p0 .b{background:var(--accent);} .pcol.p1 .b{background:var(--warn);} .pcol.p2 .b{background:var(--bg-bottom);}
+  .pcol .h span{font-size:12px;color:var(--muted);font-weight:700;}
+  .pcol ul{margin:0;padding-left:18px;}
+  .pcol li{font-size:13px;line-height:1.45;margin-bottom:8px;}
+  .note{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.5;}
+
+
+  /* componentes desta página */
+  .grow{}
+  .lead{font-size:14px;color:#463F3A;line-height:1.6;margin:0 0 18px;}
+  .box{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:22px 24px;box-shadow:0 2px 10px #00000012;}
+  @media (max-width:900px){
+    .stats,.parts,.spectrum,.prio,.three,.two,.verdict,.buglist{grid-template-columns:1fr !important;}
+    .bar{grid-template-columns:1fr;}
+    .matrix-wrap{overflow-x:auto;}
+  }
+
+  .sec-head h2 em{font-style:normal;color:var(--accent);}
+  section .stats,section .parts,section .verdict,section .three,section .two,section .spectrum,section .buglist,section .prio{margin-bottom:6px;}
+  section .matrix-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:14px 18px;box-shadow:0 2px 8px #00000010;}
+  section .bars{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px 22px;box-shadow:0 2px 8px #00000010;}
+  .toc a.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  .nav-dropdown-menu .nav-group{font-size:10.5px;font-weight:800;color:#F2D9B799;text-transform:uppercase;letter-spacing:.7px;padding:10px 12px 4px;}
+  .nav-dropdown-menu .nav-group:first-child{padding-top:4px;}
+  .nav-dropdown-menu a.sub{padding-left:24px;}
+  .nav-dropdown-menu .nav-sep{height:1px;background:#F2D9B722;margin:6px 4px;}
+
+  .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;}
+  .cta{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;text-decoration:none;padding:13px 22px;border-radius:999px;min-height:44px;box-sizing:border-box;}
+  .cta.primary{background:var(--accent);color:#fff;}
+  .cta.ghost{background:#FFFFFFCC;color:var(--accent);border:1.5px solid var(--accent);}
+  .cta:hover{filter:brightness(1.06);}
+  .chg{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--card-border);border-radius:16px;overflow:hidden;font-size:13px;}
+  .chg th{background:var(--card);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:10px 14px;}
+  .chg td{padding:12px 14px;border-top:1px solid var(--card-border);vertical-align:top;line-height:1.5;color:#2B2A2E;}
+  .chg td.area{font-weight:800;color:var(--accent);white-space:nowrap;}
+  .chg td.aj{font-size:11.5px;color:var(--muted);white-space:nowrap;}
+  .chg .was{color:var(--muted);}
+  .chk{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+  .chk li{background:#fff;border:1px solid var(--card-border);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.45;display:flex;gap:10px;}
+  .chk li b.ok{color:var(--good);} .chk li b.no{color:var(--muted);}
+  @media(max-width:760px){.chg td.aj{white-space:normal;}.chg td.area{white-space:normal;}}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html">🏠 Home</a>
+  <div class="nav-dropdown">
+    <button class="nav-dropdown-btn" type="button">📋 Diagnóstico <span class="car">▾</span></button>
+    <div class="nav-dropdown-menu">
+      <a href="01-analise-usabilidade.html">🔍 Usabilidade</a>
+      <a href="07-mapeamento-mercado-fase2-v2.html">🌍 Mercado</a>
+      <a href="03-feedback-existente.html">💬 Feedback</a>
+      <a href="04-consolidacao-achados.html">🧩 Consolidação</a>
+      <a href="05-proposta-modelo-trabalho.html">🚀 Proposta</a>
+      <a href="06-resumo-executivo.html">⚡ Resumo</a>
+    </div>
+  </div>
+  <div class="nav-dropdown">
+    <button class="nav-dropdown-btn current" type="button">🧪 Ciclo de Validação <span class="car">▾</span></button>
+    <div class="nav-dropdown-menu">
+      <a href="12-capa-ciclo-validacao.html">🗺️ Visão geral (3 meses)</a>
+      <div class="nav-sep" role="separator"></div>
+      <div class="nav-group">Mês 1</div>
+      <a href="13-validacao-icp-mes1.html" class="sub">🧭 Validação do ICP</a>
+      <a href="14-fluxo-proposto-mes2.html" class="sub">🎨 Fluxo proposto</a>
+      <div class="nav-group">Mês 2</div>
+      <a href="https://adrigialluisi.github.io/app_tairu/" class="sub" target="_blank" rel="noopener">🖱️ Protótipo navegável ↗</a>
+      <div class="nav-group">Mês 3</div>
+      <a href="15-teste-usabilidade-mes2.html" class="sub">📊 Análise de feedbacks</a>
+      <a href="16-ajustes-prototipo-mes3.html" class="sub current">🛠️ Ajustes do protótipo</a>
+      <a href="17-modelo-comercial-mes3.html" class="sub">💰 Proposta comercial</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <span class="eyebrow">Ciclo de Validação TAIRU · Mês 3 · Etapa 2 de 3</span>
+  <h1>Ajustes do protótipo</h1>
+  <p class="sub">O que mudou no protótipo navegável a partir das 11 sessões de teste: os tropeços de maior frequência e impacto viraram 15 ajustes, aplicados em ondas entre 16/nov e 01/dez/2026.</p>
+  <div class="cta-row">
+    <a class="cta primary" href="https://adrigialluisi.github.io/apptairu_ajustestestes/" target="_blank" rel="noopener">🖱️ Abrir o protótipo ajustado ↗</a>
+    <a class="cta ghost" href="https://adrigialluisi.github.io/app_tairu/" target="_blank" rel="noopener">Ver a versão testada ↗</a>
+  </div>
+</header>
+
+<div class="toc-bar">
+  <div class="toc">
+    <a href="#resumo">⚡ Resumo</a>
+    <a href="#mudancas">🛠️ O que mudou</a>
+    <a href="#prioridades">✅ Prioridades atendidas</a>
+    <a href="#fora">⏸️ O que ficou fora</a>
+    <a href="#como">🧭 Como abrir</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="resumo">
+    <div class="sec-head">
+      <div class="sec-icon">⚡</div>
+      <div><h2>Os tropeços viraram ajustes, <em>sem mudar o fluxo</em></h2><p>Resumo</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">15</div><div class="l">ajustes<br>(102 a 116)</div></div>
+      <div class="stat"><div class="n">13/13</div><div class="l">prioridades P0 e P1<br>da análise atendidas*</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">versões no ar<br>(testada e ajustada)</div></div>
+    </div>
+    <div class="prose">A análise mostrou que a proposta convence e que o atrito está em nomes, em achar as coisas e em como o grupo decide junto. Os ajustes seguiram essa leitura, em quatro ondas (nomes e navegação, agenda do dia, grupo e custos, recordação) e numa rodada final com o que a Vera trouxe na 11ª sessão. A versão testada continua no ar, sem mudanças, para comparação.<br><small>* Menos os bugs do protótipo, que ficaram fora de propósito (ver "O que ficou fora"). As estrelas de avaliação viraram faixa de preço e horário: nota de estrela só viria copiada do Google.</small></div>
+  </section>
+
+  <section id="mudancas">
+    <div class="sec-head">
+      <div class="sec-icon">🛠️</div>
+      <div><h2>O que mudou, <em>tropeço por tropeço</em></h2><p>Antes → depois</p></div>
+    </div>
+    <div class="matrix-wrap" style="padding:0;border:0;background:none;box-shadow:none">
+    <table class="chg">
+      <thead><tr><th>Área</th><th>O que aconteceu no teste</th><th>Como ficou</th><th>Ajuste</th></tr></thead>
+      <tbody>
+<tr><td class="area">Nomes</td><td class="was">"Central" não era claro (9 de 11)</td><td>A seção virou <b>Reservas</b>. "Dicas" virou <b>Guia prático</b>. Todo campo diz o que pede ("Digite o valor"), nunca um valor de exemplo.</td><td class="aj">102 · 109</td></tr>
+<tr><td class="area">Roteiro</td><td class="was">As abas sumiam ao rolar</td><td>Cidade, dias e Lista | Mapa ficam <b>presos no topo</b>, numa faixa compacta.</td><td class="aj">103</td></tr>
+<tr><td class="area">Roteiro</td><td class="was">A hora marcada embaralhava o dia; dias cheios demais</td><td>O dia segue <b>Manhã, Tarde e Noite</b>, em ordem. Dá pra <b>reordenar</b> as paradas, e o app <b>avisa quando o dia passa do ritmo</b> escolhido.</td><td class="aj">104</td></tr>
+<tr><td class="area">Roteiro</td><td class="was">Faltava saber preço e horário</td><td>Cada lugar mostra <b>faixa de preço e horário de funcionamento</b>, pesquisados em fontes reais, e avisa quando passa do orçamento.</td><td class="aj">105</td></tr>
+<tr><td class="area">Sugestões</td><td class="was">Os eventos escondiam as sugestões do perfil; pouca informação sobre o lugar</td><td>Dois blocos com título: <b>"O que está acontecendo na cidade nos seus dias"</b> e <b>"Sugestões de acordo com seu perfil"</b>. Cards do mesmo tamanho e, ao tocar, o <b>detalhe completo</b>: o que é, preço, horário e mapa.</td><td class="aj">110 · 114</td></tr>
+<tr><td class="area">Grupo</td><td class="was">Sugestão de amigo só podia ser aceita ou ignorada</td><td><b>Roteiro único do grupo</b>: o que os amigos põem entra no roteiro, marcado com quem vai. Filtro <b>Todos · Meu roteiro · por pessoa</b>, e "Eu também" / "Eu não vou".</td><td class="aj">106 · 111</td></tr>
+<tr><td class="area">Custos</td><td class="was">"Devo para quem?"; o conversor virava gasto</td><td>Cada pessoa vê <b>pra quem deve</b> e registra o pagamento ali mesmo, com um <b>resumo do que pagou</b>. Tocar no nome filtra os lançamentos. O conversor só converte.</td><td class="aj">106 · 115</td></tr>
+<tr><td class="area">Reservas</td><td class="was">Campo que o comprovante não leu passava despercebido</td><td>Campo vazio fica <b>em destaque</b>, e o texto de exemplo não parece valor.</td><td class="aj">108</td></tr>
+<tr><td class="area">Reservas</td><td class="was">Onde cadastrar cada trecho; PDF da agência com vários voos (Vera)</td><td>Transporte vira <b>uma lista só</b>, sem escolher cidade. Um comprovante com vários trechos <b>vira um item por voo</b>.</td><td class="aj">116</td></tr>
+<tr><td class="area">Perfil</td><td class="was">"Confortável" parecia o meio-termo (Vera)</td><td>Orçamento passa a ser <b>Econômico · Confortável · Luxuoso</b>.</td><td class="aj">113</td></tr>
+<tr><td class="area">Memórias</td><td class="was">Custo escondido no fim; recordação só com o nome do lugar</td><td><b>Quanto custou no topo</b>, descrição de cada lugar e fotos sugeridas explicadas. A viagem passada guarda as <b>reservas</b> (voo, trem, hotel, ingressos) e a recordação mostra <b>"Onde ficamos"</b>.</td><td class="aj">107 · 112</td></tr>
+<tr><td class="area">Durante a viagem</td><td class="was">"Pulei" aparecia antes da viagem começar</td><td>"Pulei" só aparece <b>durante a viagem</b>, em paradas de hoje ou de dias que já passaram.</td><td class="aj">114</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="prioridades">
+    <div class="sec-head">
+      <div class="sec-icon">✅</div>
+      <div><h2>A lista de prioridades, <em>conferida</em></h2><p>P0 e P1 da análise de feedbacks</p></div>
+    </div>
+    <div class="two">
+      <div>
+        <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent);margin:0 0 10px">P0 · antes de testar de novo</h3>
+        <ul class="chk">
+          <li><b class="ok">✓</b> Renomear "Central" → <b>Reservas</b></li>
+          <li><b class="ok">✓</b> Ordem cronológica no dia, evento no lugar certo</li>
+          <li><b class="ok">✓</b> Responder sugestão de amigo → <b>Eu também / Eu não vou</b></li>
+          <li><b class="ok">✓</b> Rateio dizendo "você deve para fulano"</li>
+          <li><b class="ok">✓</b> Faixa de preço e horário nas atrações (sem estrelas)</li>
+          <li><b class="ok">✓</b> Recordação com descrição de cada lugar</li>
+          <li><b class="ok">✓</b> Campos não lidos em destaque, exemplo como instrução</li>
+          <li><b class="no">⏸</b> Bugs de alta gravidade do protótipo (ver abaixo)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--warn);margin:0 0 10px">P1 · melhora clara</h3>
+        <ul class="chk">
+          <li><b class="ok">✓</b> Abas do Roteiro sempre visíveis</li>
+          <li><b class="ok">✓</b> Diferenciar "Sugestões" e "Dicas" → Guia prático</li>
+          <li><b class="ok">✓</b> Reordenar paradas do dia</li>
+          <li><b class="ok">✓</b> "Quanto custou" no topo da viagem passada</li>
+          <li><b class="ok">✓</b> Aviso de dia cheio para o ritmo escolhido</li>
+          <li><b class="ok">✓</b> Conversor sem lançar gasto automático</li>
+          <li><b class="ok">✓</b> Extra, da Vera: roteiro único do grupo, comprovante com vários voos, reservas na viagem passada</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="fora">
+    <div class="sec-head">
+      <div class="sec-icon">⏸️</div>
+      <div><h2>O que ficou fora, <em>e por quê</em></h2><p>Decisões de escopo</p></div>
+    </div>
+    <div class="three">
+      <div class="card"><span class="tag">Bugs do protótipo</span><h4>Recarregar apaga tudo, Safari, mudar data</h4><p>O protótipo guarda tudo só na memória do navegador, sem banco de dados. Corrigir aqui não muda o desenho do produto; no app real, os dados ficam salvos na conta. Por isso a rodada do Mês 3 não teve onda de bugs.</p></div>
+      <div class="card"><span class="tag">Backlog</span><h4>Ideias de uma ou duas pessoas</h4><p>Previsão do tempo, exportar PDF offline, forma de pagamento no gasto, importar fotos da galeria, aviso do passaporte com 1 ano de antecedência, ver a nota anexada ao gasto. Ficam registradas para a próxima fase.</p></div>
+      <div class="card"><span class="tag">Próximo</span><h4>Área de assinatura no app</h4><p>Acompanhar o valor e cancelar a assinatura, com o aviso de que tudo será apagado. Desenhada a partir da <a href="17-modelo-comercial-mes3.html">proposta comercial</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="como">
+    <div class="sec-head">
+      <div class="sec-icon">🧭</div>
+      <div><h2>Como abrir</h2><p>As duas versões</p></div>
+    </div>
+    <div class="two">
+      <div class="card"><span class="tag">Protótipo ajustado</span><h4>adrigialluisi.github.io/apptairu_ajustestestes</h4><p>Abra no celular. É o mesmo cenário do teste (Buenos Aires, Santiago e San Pedro de Atacama, com Marina e Rodrigo). Os atalhos de simulação ("uma semana antes", "durante a viagem") ficam no toque longo do ícone de Apple/Android, no topo. Não recarregue a página: o protótipo não guarda dados.</p><p style="margin-top:10px"><a class="cta primary" href="https://adrigialluisi.github.io/apptairu_ajustestestes/" target="_blank" rel="noopener">Abrir ↗</a></p></div>
+      <div class="card"><span class="tag">Versão testada</span><h4>adrigialluisi.github.io/app_tairu</h4><p>A versão usada nas 11 sessões, preservada sem mudanças, para comparar antes e depois.</p><p style="margin-top:10px"><a class="cta ghost" href="https://adrigialluisi.github.io/app_tairu/" target="_blank" rel="noopener">Abrir ↗</a></p></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  TAIRU · Ciclo de Validação de 3 Meses, preparado por Adriana, Consultoria de Produto &amp; Estratégia.
+</footer>
+<script>
+  var sections = document.querySelectorAll('section[id]');
+  var links = document.querySelectorAll('.toc a');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        links.forEach(function(l){ l.classList.remove('active'); });
+        var active = document.querySelector('.toc a[href="#'+entry.target.id+'"]');
+        if(active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+  sections.forEach(function(s){ observer.observe(s); });
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll('.nav-dropdown-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var dd = btn.closest('.nav-dropdown');
+      var wasOpen = dd.classList.contains('open');
+      document.querySelectorAll('.nav-dropdown.open').forEach(function(d){ d.classList.remove('open'); });
+      if(!wasOpen) dd.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function(){
+    document.querySelectorAll('.nav-dropdown.open').forEach(function(d){ d.classList.remove('open'); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.nav-dropdown.open').forEach(function(d){ d.classList.remove('open'); });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

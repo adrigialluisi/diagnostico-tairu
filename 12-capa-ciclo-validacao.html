@@ -98,6 +98,11 @@
   .entrega-arrow{font-size:13px;font-weight:700;color:var(--accent);flex-shrink:0;}
 
   footer{max-width:1100px;margin:50px auto 0;padding:0 32px;color:#463F3A;font-size:12px;line-height:1.6;text-align:center;}
+
+  .nav-dropdown-menu .nav-group{font-size:10.5px;font-weight:800;color:#F2D9B799;text-transform:uppercase;letter-spacing:.7px;padding:10px 12px 4px;}
+  .nav-dropdown-menu .nav-group:first-child{padding-top:4px;}
+  .nav-dropdown-menu a.sub{padding-left:24px;}
+  .nav-dropdown-menu .nav-sep{height:1px;background:#F2D9B722;margin:6px 4px;}
 </style>
 </head>
 <body>
@@ -119,9 +124,16 @@
     <button class="nav-dropdown-btn current" type="button">🧪 Ciclo de Validação <span class="car">▾</span></button>
     <div class="nav-dropdown-menu">
       <a href="12-capa-ciclo-validacao.html" class="current">🗺️ Visão geral (3 meses)</a>
-      <a href="13-validacao-icp-mes1.html">🧭 Mês 1 · Validação do ICP</a>
-      <a href="14-fluxo-proposto-mes2.html">🎨 Fluxo Proposto</a>
-      <a href="15-teste-usabilidade-mes2.html">📊 Mês 3 · Análise de feedbacks</a>
+      <div class="nav-sep" role="separator"></div>
+      <div class="nav-group">Mês 1</div>
+      <a href="13-validacao-icp-mes1.html" class="sub">🧭 Validação do ICP</a>
+      <a href="14-fluxo-proposto-mes2.html" class="sub">🎨 Fluxo proposto</a>
+      <div class="nav-group">Mês 2</div>
+      <a href="https://adrigialluisi.github.io/app_tairu/" class="sub" target="_blank" rel="noopener">🖱️ Protótipo navegável ↗</a>
+      <div class="nav-group">Mês 3</div>
+      <a href="15-teste-usabilidade-mes2.html" class="sub">📊 Análise de feedbacks</a>
+      <a href="16-ajustes-prototipo-mes3.html" class="sub">🛠️ Ajustes do protótipo</a>
+      <a href="17-modelo-comercial-mes3.html" class="sub">💰 Proposta comercial</a>
     </div>
   </div>
 </nav>
@@ -133,8 +145,8 @@
   <p class="by">3 fases · clique numa entrega disponível pra abrir o documento</p>
 
   <div class="progress-wrap">
-    <div class="progress-label"><span>Progresso do ciclo</span><span id="progressText">2 de 3 meses concluídos · Mês 3: 1 de 3 etapas</span></div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:77.8%"></div></div>
+    <div class="progress-label"><span>Progresso do ciclo</span><span id="progressText">3 de 3 meses concluídos</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:100%"></div></div>
   </div>
 </header>
 
@@ -194,13 +206,13 @@
       </div>
     </div>
 
-    <div class="month-card progress">
+    <div class="month-card done">
       <div class="month-top">
         <div class="month-head">
           <div class="month-num">03</div>
           <h2 class="month-title">Mês 3 · Teste do fluxo com o ICP e do modelo comercial</h2>
         </div>
-        <span class="month-status progress">🔄 Em andamento · 1 de 3 etapas</span>
+        <span class="month-status done">✓ Concluído · 3 de 3 etapas</span>
       </div>
       <p class="month-obj">Teste do protótipo com o ICP e teste de 1 modelo comercial, na mesma rodada de pesquisa. Consolidação dos resultados indicando o que vale ser implementado e o que precisa de ajuste. Entrega prevista: relatório com o que implementar e o que ajustar.</p>
       <div class="entrega-list">
@@ -213,22 +225,24 @@
           <span class="entrega-badge ready">✓ Disponível</span>
           <span class="entrega-arrow">→</span>
         </a>
-        <div class="entrega-item locked">
+        <a class="entrega-item" href="16-ajustes-prototipo-mes3.html">
           <div class="entrega-icon">🛠️</div>
           <div class="entrega-body">
-            <div class="entrega-title">Ajuste do protótipo</div>
-            <div class="entrega-desc">Correções e melhorias priorizadas a partir da análise dos feedbacks.</div>
+            <div class="entrega-title">Ajustes do protótipo</div>
+            <div class="entrega-desc">15 ajustes a partir dos testes: nomes, agenda do dia, roteiro único do grupo, rateio, reservas e recordação. Com o link do protótipo ajustado.</div>
           </div>
-          <span class="entrega-badge wait">⏳ Em breve</span>
-        </div>
-        <div class="entrega-item locked">
+          <span class="entrega-badge ready">✓ Disponível</span>
+          <span class="entrega-arrow">→</span>
+        </a>
+        <a class="entrega-item" href="17-modelo-comercial-mes3.html">
           <div class="entrega-icon">💰</div>
           <div class="entrega-body">
-            <div class="entrega-title">Modelo comercial sugerido</div>
-            <div class="entrega-desc">Recomendação de modelo comercial para o Tairu.</div>
+            <div class="entrega-title">Proposta comercial</div>
+            <div class="entrega-desc">Cobrança pela viagem ativa (R$ 19,90/mês), R$ 4,90/mês para guardar as memórias e primeira viagem grátis, embasada nos preços dos concorrentes.</div>
           </div>
-          <span class="entrega-badge wait">⏳ Em breve</span>
-        </div>
+          <span class="entrega-badge ready">✓ Disponível</span>
+          <span class="entrega-arrow">→</span>
+        </a>
       </div>
     </div>
 

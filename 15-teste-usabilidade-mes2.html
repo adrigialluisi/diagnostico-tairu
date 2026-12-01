@@ -265,6 +265,11 @@
   section .matrix-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:14px 18px;box-shadow:0 2px 8px #00000010;}
   section .bars{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px 22px;box-shadow:0 2px 8px #00000010;}
   .toc a.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  .nav-dropdown-menu .nav-group{font-size:10.5px;font-weight:800;color:#F2D9B799;text-transform:uppercase;letter-spacing:.7px;padding:10px 12px 4px;}
+  .nav-dropdown-menu .nav-group:first-child{padding-top:4px;}
+  .nav-dropdown-menu a.sub{padding-left:24px;}
+  .nav-dropdown-menu .nav-sep{height:1px;background:#F2D9B722;margin:6px 4px;}
 </style>
 </head>
 <body>
@@ -286,9 +291,16 @@
     <button class="nav-dropdown-btn current" type="button">🧪 Ciclo de Validação <span class="car">▾</span></button>
     <div class="nav-dropdown-menu">
       <a href="12-capa-ciclo-validacao.html">🗺️ Visão geral (3 meses)</a>
-      <a href="13-validacao-icp-mes1.html">🧭 Mês 1 · Validação do ICP</a>
-      <a href="14-fluxo-proposto-mes2.html">🎨 Fluxo Proposto</a>
-      <a href="15-teste-usabilidade-mes2.html" class="current">📊 Mês 3 · Análise de feedbacks</a>
+      <div class="nav-sep" role="separator"></div>
+      <div class="nav-group">Mês 1</div>
+      <a href="13-validacao-icp-mes1.html" class="sub">🧭 Validação do ICP</a>
+      <a href="14-fluxo-proposto-mes2.html" class="sub">🎨 Fluxo proposto</a>
+      <div class="nav-group">Mês 2</div>
+      <a href="https://adrigialluisi.github.io/app_tairu/" class="sub" target="_blank" rel="noopener">🖱️ Protótipo navegável ↗</a>
+      <div class="nav-group">Mês 3</div>
+      <a href="15-teste-usabilidade-mes2.html" class="sub current">📊 Análise de feedbacks</a>
+      <a href="16-ajustes-prototipo-mes3.html" class="sub">🛠️ Ajustes do protótipo</a>
+      <a href="17-modelo-comercial-mes3.html" class="sub">💰 Proposta comercial</a>
     </div>
   </div>
 </nav>

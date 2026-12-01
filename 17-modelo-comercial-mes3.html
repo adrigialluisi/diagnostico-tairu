@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta comercial — Mês 3 | TAIRU</title>
+<style>
+  :root{
+    --bg-top:#F2D9B7;
+    --bg-mid:#DCCCAE;
+    --bg-low:#A7BBB4;
+    --bg-bottom:#4F6C72;
+    --accent:#9C2B44;
+    --accent-2:#C4526B;
+    --accent-soft:#F4DCDF;
+    --card:#F7F0E4;
+    --card-border:#E1D3B8;
+    --text:#2B2A2E;
+    --muted:#7A7468;
+    --good:#3F6B4A;
+    --warn:#A67C1C;
+    --bad:#A02E3C;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,var(--bg-top) 0%, var(--bg-mid) 32%, var(--bg-low) 66%, var(--bg-bottom) 100%);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    padding:0 0 90px 0;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+  .site-nav{
+    position:sticky;top:0;z-index:300;background:#3B3630F0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 20px;font-size:12.5px;
+  }
+  .site-nav > a{color:#F2D9B7;text-decoration:none;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid #F2D9B733;white-space:nowrap;}
+  .site-nav > a:hover{background:#F2D9B722;}
+  .site-nav > a.current{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .nav-dropdown{position:relative;}
+  .nav-dropdown-btn{background:none;color:#F2D9B7;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid #F2D9B733;white-space:nowrap;font-size:12.5px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;}
+  .nav-dropdown-btn:hover{background:#F2D9B722;}
+  .nav-dropdown-btn.current{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .nav-dropdown-btn .car{font-size:9px;transition:transform .15s ease;}
+  .nav-dropdown.open .nav-dropdown-btn .car{transform:rotate(180deg);}
+  .nav-dropdown-menu{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#2E2A25F5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #F2D9B733;border-radius:14px;padding:8px;display:none;flex-direction:column;gap:2px;min-width:250px;box-shadow:0 14px 30px #00000038;z-index:310;}
+  .nav-dropdown.open .nav-dropdown-menu{display:flex;}
+  .nav-dropdown-menu a{color:#F2D9B7;text-decoration:none;font-weight:600;padding:9px 12px;border-radius:9px;font-size:12.5px;white-space:nowrap;display:block;}
+  .nav-dropdown-menu a:hover{background:#F2D9B722;}
+  .nav-dropdown-menu a.current{background:var(--accent);color:#fff;font-weight:700;}
+  .site-nav .sep{color:#F2D9B766;}
+
+  header{padding:52px 32px 30px;text-align:center;}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:2px;font-weight:800;
+    color:var(--accent);text-transform:uppercase;margin-bottom:16px;
+    padding:7px 16px;border:1.5px solid var(--accent);border-radius:999px;background:#FFFFFFAA;
+  }
+  h1{font-size:36px;margin:0 0 12px;color:#242229;font-weight:800;letter-spacing:-0.5px;}
+  header p.sub{color:#463F3A;font-size:15.5px;max-width:780px;margin:0 auto;line-height:1.6;}
+  .dl-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;background:#FFFFFFCC;border:1.5px solid var(--accent);padding:8px 16px;border-radius:999px;}
+  .dl-link:hover{background:var(--accent);color:#fff;}
+
+  .toc-bar{
+    position:sticky;top:42px;z-index:100;margin-top:28px;
+    background:#EFE3CCE6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--card-border);box-shadow:0 4px 14px #00000014;
+  }
+  .toc{max-width:1000px;margin:0 auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .toc a{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;background:#FFFFFFCC;border:1.5px solid var(--card-border);padding:7px 14px;border-radius:999px;}
+  .toc a:hover{border-color:var(--accent);}
+
+  section{margin:52px 0;scroll-margin-top:110px;}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .sec-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#FFFFFF;border:2px solid var(--accent);flex-shrink:0;}
+  .sec-head h2{font-size:22px;margin:0;color:#242229;}
+  .sec-head p{margin:2px 0 0;font-size:13px;color:var(--muted);}
+
+  .prose{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:18px 22px;font-size:13.5px;line-height:1.65;color:#3B3630;margin-bottom:14px;}
+
+  .placar-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px;}
+  .placar-stat{flex:1 1 150px;background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:16px 18px;text-align:center;box-shadow:0 2px 8px #00000010;}
+  .placar-stat .n{font-size:24px;font-weight:900;color:var(--accent);}
+  .placar-stat .l{font-size:10.5px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.4px;line-height:1.4;}
+
+  .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--card-border);box-shadow:0 2px 8px #00000010;margin-bottom:8px;}
+  table.data-table{width:100%;border-collapse:collapse;background:var(--card);min-width:640px;}
+  .data-table th{background:var(--accent);color:#fff;text-align:left;padding:11px 14px;font-size:11px;text-transform:uppercase;letter-spacing:0.4px;white-space:nowrap;}
+  .data-table td{padding:10px 14px;font-size:12.5px;line-height:1.5;color:#3B3630;border-top:1px solid var(--card-border);vertical-align:top;}
+  .data-table tr:nth-child(even) td{background:#FFFFFF77;}
+
+  .pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;}
+  .pill.revisto{background:#4A87CC1A;color:#2E5C8A;border:1px solid #4A87CC55;}
+  .pill.modificado{background:#A67C1C1A;color:var(--warn);border:1px solid #A67C1C55;}
+  .pill.novo{background:#3F6B4A1A;color:var(--good);border:1px solid #3F6B4A55;}
+
+  .pattern-list{display:flex;flex-direction:column;gap:12px;margin-bottom:8px;}
+  .pattern-item{display:flex;gap:14px;background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:14px 18px;align-items:flex-start;}
+  .pattern-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .pattern-item.diverge .pattern-num{background:var(--bad);}
+  .pattern-item p{margin:0;font-size:13px;line-height:1.55;color:#3B3630;}
+  .pattern-item p b{color:var(--accent);}
+
+  .quote-block{background:#FFFFFFCC;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:14px 18px;margin:10px 0;font-size:13px;line-height:1.6;color:#3B3630;font-style:italic;}
+  .quote-block .attrib{display:block;margin-top:6px;font-style:normal;font-weight:700;color:var(--accent);font-size:11.5px;}
+
+  .conc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .conc-card{background:var(--card);border:1px solid var(--card-border);border-left:4px solid var(--accent);border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px #00000010;}
+  .conc-card .tag{font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;display:block;}
+  .conc-card p{margin:0;font-size:12.5px;line-height:1.55;color:#3B3630;}
+
+  .gate-note{margin-top:14px;background:#FFFFFF;border:1px dashed var(--accent);border-radius:12px;padding:14px 18px;font-size:12.5px;line-height:1.6;color:#3B3630;}
+  .gate-note b{color:var(--bad);}
+  .gate-note.ok b{color:var(--good);}
+
+  .dir-box{background:linear-gradient(135deg,var(--accent-soft),#F7F0E4);border:1.5px solid var(--accent);border-radius:18px;padding:22px 26px;margin-top:18px;}
+  .dir-box .lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--accent);margin-bottom:10px;display:block;}
+  .dir-box ul{margin:0;padding-left:20px;}
+  .dir-box li{font-size:13px;line-height:1.6;color:#242229;margin-bottom:10px;}
+  .dir-box li:last-child{margin-bottom:0;}
+  .dir-box li b{color:var(--accent);}
+
+  .steps3-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;}
+  .steps3-card{flex:1 1 220px;background:var(--card);border:1.5px solid var(--card-border);border-radius:18px;padding:22px;box-shadow:0 2px 8px #00000010;}
+  .steps3-num{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .steps3-card h3{font-size:16px;margin:0 0 6px;color:#242229;}
+  .steps3-card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0;}
+
+  /* fases do fluxo */
+  .fase-head{display:flex;align-items:center;gap:12px;margin:34px 0 16px;}
+  .fase-head .fase-badge{background:var(--accent);color:#fff;font-weight:900;font-size:12px;padding:6px 16px;border-radius:999px;white-space:nowrap;}
+  .fase-head .fase-desc{font-size:12.5px;color:var(--muted);}
+  .fase-head:first-child{margin-top:0;}
+
+  .flow-step{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:20px 24px;margin-bottom:16px;box-shadow:0 2px 10px #00000012;}
+  .flow-step-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;}
+  .flow-step-num{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .flow-step-title{font-size:15.5px;font-weight:800;color:#242229;margin:2px 0 0;}
+  .flow-step-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px;}
+  @media(max-width:760px){.flow-step-body{grid-template-columns:1fr;}}
+  .flow-step-col .lbl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);margin-bottom:6px;display:block;}
+  .flow-step-col p{margin:0;font-size:12.8px;line-height:1.6;color:#3B3630;}
+  .flow-step-col.defesa .lbl{color:var(--good);}
+
+  .fora-list{display:flex;flex-direction:column;gap:10px;}
+  .fora-item{background:var(--card);border:1px solid var(--card-border);border-left:4px solid var(--bad);border-radius:12px;padding:13px 18px;}
+  .fora-item .tt{font-size:13px;font-weight:800;color:var(--bad);margin-bottom:3px;}
+  .fora-item p{margin:0;font-size:12.5px;line-height:1.55;color:#3B3630;}
+
+  footer{max-width:1200px;margin:40px auto 0;padding:0 32px;color:#463F3A;font-size:12.5px;line-height:1.7;border-top:1px solid #ffffff55;padding-top:24px;}
+
+  /* números */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+  .stat{background:#FFFFFF;border:1px solid var(--card-border);border-radius:18px;padding:20px;text-align:center;}
+  .stat .n{font-size:40px;font-weight:900;color:var(--accent);line-height:1;}
+  .stat .l{font-size:11.5px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.4px;line-height:1.4;}
+
+  .parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .part{background:#FFFFFF99;border:1px solid var(--card-border);border-radius:16px;padding:16px 18px;}
+  .part .p{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px;}
+  .part h4{margin:0 0 4px;font-size:14px;color:#242229;}
+  .part p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;}
+
+  /* veredito */
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .vbox{border-radius:20px;padding:22px 24px;}
+  .vbox.ok{background:#3F6B4A12;border:1.5px solid #3F6B4A55;}
+  .vbox.no{background:var(--accent-soft);border:1.5px solid #9C2B4455;}
+  .vbox h3{margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.8px;}
+  .vbox.ok h3{color:var(--good);} .vbox.no h3{color:var(--accent);}
+  .vbox ul{margin:0;padding-left:18px;}
+  .vbox li{font-size:14px;line-height:1.5;margin-bottom:9px;color:#2B2A2E;}
+
+  /* barras */
+  .bars{display:flex;flex-direction:column;gap:12px;}
+  .bar{display:grid;grid-template-columns:260px 1fr 46px;align-items:center;gap:14px;}
+  .bar .lbl{font-size:13.5px;font-weight:700;color:#2B2A2E;line-height:1.3;}
+  .bar .lbl small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;}
+  .bar .track{height:22px;background:#FFFFFF;border:1px solid var(--card-border);border-radius:999px;overflow:hidden;}
+  .bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--good),#6E9A78);}
+  .bar.neg .fill{background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+  .bar .v{font-size:14px;font-weight:900;color:#242229;text-align:right;}
+
+  /* matriz */
+  .matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;}
+  .matrix th{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;padding:6px 4px;text-align:center;white-space:nowrap;}
+  .matrix th.prob{text-align:left;}
+  .matrix td{padding:7px 4px;border-top:1px solid var(--card-border);text-align:center;}
+  .matrix td.prob{text-align:left;font-weight:700;color:#2B2A2E;padding-right:12px;}
+  .matrix td.tot{font-weight:900;color:var(--accent);}
+  .dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--accent);}
+  .dot.half{background:transparent;border:2.5px solid var(--accent);}
+  .dot.none{background:#E9DFCC;width:8px;height:8px;}
+  .legend{margin-top:12px;font-size:11.5px;color:var(--muted);display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+
+  /* cards de tela */
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .card{background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:16px 18px;}
+  .card .tag{font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:6px;}
+  .card.good .tag{color:var(--good);}
+  .card h4{margin:0 0 6px;font-size:14.5px;color:#242229;}
+  .card p{margin:0;font-size:12.8px;line-height:1.5;color:#3B3630;}
+  .stack{display:flex;flex-direction:column;gap:12px;}
+  .quote{background:#FFFFFFCC;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:12px 16px;font-size:13.5px;line-height:1.5;color:#3B3630;font-style:italic;}
+  .quote b{display:block;margin-top:5px;font-style:normal;font-size:11.5px;color:var(--accent);}
+  .names{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .name-opt{background:#FFFFFF;border:1.5px solid var(--card-border);border-radius:14px;padding:12px 16px;min-width:150px;}
+  .name-opt .w{font-size:17px;font-weight:900;color:#242229;}
+  .name-opt .who{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .name-opt.top{border-color:var(--accent);background:var(--accent-soft);}
+
+  /* espectro colaboração */
+  .spectrum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .spec{background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:16px;}
+  .spec .icon{font-size:22px;margin-bottom:6px;}
+  .spec h4{margin:0 0 4px;font-size:14px;}
+  .spec p{margin:0;font-size:12.5px;color:#3B3630;line-height:1.45;}
+  .spec .who{margin-top:8px;font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.4px;}
+
+  /* split compartilhar */
+  .split{display:flex;height:44px;border-radius:12px;overflow:hidden;border:1px solid var(--card-border);margin:8px 0 6px;}
+  .split div{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#fff;}
+
+  /* bugs */
+  .buglist{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .bug{background:#FFFFFF;border:1px solid var(--card-border);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;}
+  .bug h4{margin:0 0 3px;font-size:13.5px;color:#242229;}
+  .bug p{margin:0;font-size:12.3px;color:#3B3630;line-height:1.45;}
+  .sev{float:right;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;}
+  .sev.m{background:var(--warn);}
+
+  /* ideias */
+  .ideas{display:flex;flex-wrap:wrap;gap:10px;}
+  .idea{background:#FFFFFF;border:1.5px solid var(--card-border);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;color:#2B2A2E;}
+  .idea small{font-weight:600;color:var(--muted);margin-left:4px;}
+
+  /* prioridades */
+  .prio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .pcol{border-radius:18px;padding:18px 20px;background:#FFFFFF;border:1px solid var(--card-border);}
+  .pcol .h{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .pcol .b{font-size:12px;font-weight:900;color:#fff;padding:5px 12px;border-radius:999px;}
+  .pcol.p0 .b{background:var(--accent);} .pcol.p1 .b{background:var(--warn);} .pcol.p2 .b{background:var(--bg-bottom);}
+  .pcol .h span{font-size:12px;color:var(--muted);font-weight:700;}
+  .pcol ul{margin:0;padding-left:18px;}
+  .pcol li{font-size:13px;line-height:1.45;margin-bottom:8px;}
+  .note{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.5;}
+
+
+  /* componentes desta página */
+  .grow{}
+  .lead{font-size:14px;color:#463F3A;line-height:1.6;margin:0 0 18px;}
+  .box{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:22px 24px;box-shadow:0 2px 10px #00000012;}
+  @media (max-width:900px){
+    .stats,.parts,.spectrum,.prio,.three,.two,.verdict,.buglist{grid-template-columns:1fr !important;}
+    .bar{grid-template-columns:1fr;}
+    .matrix-wrap{overflow-x:auto;}
+  }
+
+  .sec-head h2 em{font-style:normal;color:var(--accent);}
+  section .stats,section .parts,section .verdict,section .three,section .two,section .spectrum,section .buglist,section .prio{margin-bottom:6px;}
+  section .matrix-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:14px 18px;box-shadow:0 2px 8px #00000010;}
+  section .bars{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px 22px;box-shadow:0 2px 8px #00000010;}
+  .toc a.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  .nav-dropdown-menu .nav-group{font-size:10.5px;font-weight:800;color:#F2D9B799;text-transform:uppercase;letter-spacing:.7px;padding:10px 12px 4px;}
+  .nav-dropdown-menu .nav-group:first-child{padding-top:4px;}
+  .nav-dropdown-menu a.sub{padding-left:24px;}
+  .nav-dropdown-menu .nav-sep{height:1px;background:#F2D9B722;margin:6px 4px;}
+
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .plan{background:#fff;border:1.5px solid var(--card-border);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;}
+  .plan.hl{border-color:var(--accent);box-shadow:0 8px 20px #9C2B4418;}
+  .plan .when{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);}
+  .plan h3{margin:0;font-size:17px;color:#242229;}
+  .plan .price{font-size:34px;font-weight:900;color:var(--accent);line-height:1.05;}
+  .plan .price small{font-size:13px;font-weight:700;color:var(--muted);}
+  .plan ul{margin:4px 0 0;padding-left:18px;}
+  .plan li{font-size:13px;line-height:1.5;margin-bottom:4px;color:#2B2A2E;}
+  .plan.free .price{color:var(--good);}
+  .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--card-border);background:#fff;}
+  .tl div{padding:14px 16px;border-right:1px solid var(--card-border);font-size:12.5px;line-height:1.45;}
+  .tl div:last-child{border-right:0;}
+  .tl b{display:block;font-size:13px;margin-bottom:4px;}
+  .tl .g{background:#3F6B4A12;} .tl .a{background:var(--accent-soft);} .tl .m{background:var(--card);}
+  .comp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--card-border);border-radius:16px;overflow:hidden;font-size:13px;}
+  .comp th{background:var(--card);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:10px 14px;}
+  .comp th.r,.comp td.r{text-align:right;}
+  .comp td{padding:11px 14px;border-top:1px solid var(--card-border);color:#2B2A2E;}
+  .comp tr.out td{color:var(--muted);}
+  .comp tr.tairu td{background:var(--accent-soft);font-weight:800;color:var(--accent);}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .step{background:#fff;border:1px solid var(--card-border);border-radius:16px;padding:16px;}
+  .step::before{counter-increment:s;content:counter(s);display:flex;width:28px;height:28px;border-radius:9px;background:var(--accent);color:#fff;font-weight:900;align-items:center;justify-content:center;margin-bottom:8px;font-size:13px;}
+  .step h4{margin:0 0 4px;font-size:14px;} .step p{margin:0;font-size:12.5px;line-height:1.5;color:#3B3630;}
+  .warnbox{background:#fff;border:2px solid var(--accent);border-radius:18px;padding:18px 20px;}
+  .warnbox h4{margin:0 0 6px;color:var(--accent);font-size:15px;}
+  .warnbox p{margin:0 0 6px;font-size:13px;line-height:1.55;}
+  @media(max-width:760px){.plans,.tl,.steps{grid-template-columns:1fr !important;}.tl div{border-right:0;border-bottom:1px solid var(--card-border);}}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html">🏠 Home</a>
+  <div class="nav-dropdown">
+    <button class="nav-dropdown-btn" type="button">📋 Diagnóstico <span class="car">▾</span></button>
+    <div class="nav-dropdown-menu">
+      <a href="01-analise-usabilidade.html">🔍 Usabilidade</a>
+      <a href="07-mapeamento-mercado-fase2-v2.html">🌍 Mercado</a>
+      <a href="03-feedback-existente.html">💬 Feedback</a>
+      <a href="04-consolidacao-achados.html">🧩 Consolidação</a>
+      <a href="05-proposta-modelo-trabalho.html">🚀 Proposta</a>
+      <a href="06-resumo-executivo.html">⚡ Resumo</a>
+    </div>
+  </div>
+  <div class="nav-dropdown">
+    <button class="nav-dropdown-btn current" type="button">🧪 Ciclo de Validação <span class="car">▾</span></button>
+    <div class="nav-dropdown-menu">
+      <a href="12-capa-ciclo-validacao.html">🗺️ Visão geral (3 meses)</a>
+      <div class="nav-sep" role="separator"></div>
+      <div class="nav-group">Mês 1</div>
+      <a href="13-validacao-icp-mes1.html" class="sub">🧭 Validação do ICP</a>
+      <a href="14-fluxo-proposto-mes2.html" class="sub">🎨 Fluxo proposto</a>
+      <div class="nav-group">Mês 2</div>
+      <a href="https://adrigialluisi.github.io/app_tairu/" class="sub" target="_blank" rel="noopener">🖱️ Protótipo navegável ↗</a>
+      <div class="nav-group">Mês 3</div>
+      <a href="15-teste-usabilidade-mes2.html" class="sub">📊 Análise de feedbacks</a>
+      <a href="16-ajustes-prototipo-mes3.html" class="sub">🛠️ Ajustes do protótipo</a>
+      <a href="17-modelo-comercial-mes3.html" class="sub current">💰 Proposta comercial</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <span class="eyebrow">Ciclo de Validação TAIRU · Mês 3 · Etapa 3 de 3</span>
+  <h1>Proposta comercial</h1>
+  <p class="sub">Modelo de cobrança inicial sugerido para o Tairu: pagar pela viagem enquanto ela está sendo planejada e vivida, e um valor bem menor para guardar as memórias depois. Embasado nos preços dos concorrentes levantados no diagnóstico.</p>
+</header>
+
+<div class="toc-bar">
+  <div class="toc">
+    <a href="#resumo">⚡ Em uma frase</a>
+    <a href="#concorrentes">🌍 Concorrentes</a>
+    <a href="#modelo">💰 O modelo</a>
+    <a href="#primeira">🎁 Primeira viagem</a>
+    <a href="#exemplos">🧮 Quanto cada um paga</a>
+    <a href="#app">📱 No app</a>
+    <a href="#riscos">⚠️ Riscos e validação</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section id="resumo">
+    <div class="sec-head">
+      <div class="sec-icon">⚡</div>
+      <div><h2>Cobrar pela viagem, <em>não pelo ano</em></h2><p>Em uma frase</p></div>
+    </div>
+    <div class="vbox ok" style="margin-bottom:16px"><ul style="list-style:none;padding:0">
+      <li style="font-size:16px">Quem organiza paga <b>R$ 19,90 por mês enquanto tem uma viagem em planejamento ou acontecendo</b>. Quando a viagem acaba, o valor cai para <b>R$ 4,90 por mês</b>, só para guardar fotos, recordações, reservas e documentos. <b>A primeira viagem é grátis</b>, e os convidados nunca pagam.</li>
+    </ul></div>
+    <div class="stats">
+      <div class="stat"><div class="n">~R$ 19</div><div class="l">por mês, mediana dos<br>concorrentes (plano anual)</div></div>
+      <div class="stat"><div class="n">R$ 19,90</div><div class="l">por mês com<br>viagem ativa</div></div>
+      <div class="stat"><div class="n">R$ 4,90</div><div class="l">por mês só para<br>guardar as memórias</div></div>
+    </div>
+  </section>
+
+  <section id="concorrentes">
+    <div class="sec-head">
+      <div class="sec-icon">🌍</div>
+      <div><h2>O mercado cobra ~R$ 20 por mês, <em>o ano inteiro</em></h2><p>Concorrentes do diagnóstico, em reais</p></div>
+    </div>
+    <div class="matrix-wrap" style="padding:0;border:0;background:none;box-shadow:none">
+    <table class="comp">
+      <thead><tr><th>App</th><th>Foco</th><th>Preço do plano pago</th><th class="r">Em reais por ano</th><th class="r">Por mês</th></tr></thead>
+      <tbody>
+<tr><td><b>Wanderlog Pro</b></td><td>Roteiro colaborativo</td><td>US$ 39,99/ano</td><td class="r">R$ 204</td><td class="r">R$ 17</td></tr>
+<tr><td><b>Stippl Pro</b></td><td>Planejar, gastar e relembrar</td><td>€ 24,99/ano</td><td class="r">R$ 152</td><td class="r">R$ 13</td></tr>
+<tr><td><b>Roadtrippers Premium</b></td><td>Viagem de carro</td><td>US$ 59,99/ano</td><td class="r">R$ 306</td><td class="r">R$ 26</td></tr>
+<tr><td><b>TripIt Pro</b></td><td>Leitura de reservas</td><td>US$ 49/ano</td><td class="r">R$ 250</td><td class="r">R$ 21</td></tr>
+<tr><td><b>Tripsy</b></td><td>Organizador (Apple)</td><td>US$ 50/ano</td><td class="r">R$ 255</td><td class="r">R$ 21</td></tr>
+<tr><td><b>FindPenguins Premium</b></td><td>Diário de viagem</td><td>~US$ 33/ano</td><td class="r">R$ 168</td><td class="r">R$ 14</td></tr>
+<tr class="out"><td><b>Layla AI Premium</b></td><td>Planejamento por IA</td><td>US$ 9,99/mês</td><td class="r">R$ 611</td><td class="r">R$ 51</td></tr>
+<tr class="out"><td><b>Polarsteps</b></td><td>Diário automático</td><td>Grátis · vende livro (€ 36–150)</td><td class="r">–</td><td class="r">–</td></tr>
+        <tr class="tairu"><td>Tairu (proposta)</td><td>Planejar, viajar e lembrar em grupo</td><td>R$ 19,90/mês com viagem · R$ 4,90/mês sem</td><td class="r">R$ 49 a 199</td><td class="r">R$ 4,90 a 19,90</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="three" style="margin-top:16px">
+      <div class="card"><span class="tag">O que a tabela mostra</span><p>Os planos pagos de quem mais se parece com o Tairu ficam entre R$ 13 e R$ 26 por mês, <b>mediana de ~R$ 19</b>, quase todos cobrados de uma vez, por ano. É o mesmo "~R$ 20/mês" que o diagnóstico apontou. A Layla, de IA, é a exceção cara, e o Polarsteps não cobra assinatura: vive do livro impresso.</p></div>
+      <div class="card"><span class="tag">A brecha</span><p>Quem viaja duas vezes por ano usa o app de verdade uns 3 ou 4 meses, mas o plano anual cobra os 12. O Tairu cobra o preço do mercado <b>só quando a viagem está viva</b>, e quase nada no resto do ano.</p></div>
+      <div class="card"><span class="tag">Preço não é a barreira</span><p>O diagnóstico concluiu que preço e idioma não seguram o usuário: os concorrentes já cobram ~R$ 20 em português. O que segura é resolver a viagem em grupo de ponta a ponta. Por isso o preço fica <b>alinhado ao mercado</b>, sem desconto agressivo.</p></div>
+    </div>
+    <p class="note">Preços dos planos anuais conforme o Mapeamento de Mercado do diagnóstico. Conversão aproximada com US$ 1 = R$ 5,10 e € 1 = R$ 6,10 (referência de novembro/2026), arredondada. Conferir os preços atuais antes de publicar o preço do Tairu.</p>
+  </section>
+
+  <section id="modelo">
+    <div class="sec-head">
+      <div class="sec-icon">💰</div>
+      <div><h2>Três momentos, <em>três valores</em></h2><p>O modelo</p></div>
+    </div>
+    <div class="plans">
+      <div class="plan free"><span class="when">Ao criar a 1ª viagem</span><h3>Primeira viagem</h3><div class="price">Grátis</div><ul><li>Do dia em que cria a viagem até o último dia dela.</li><li>Tudo liberado: roteiro, reservas, custos, convidados, fotos, recordação.</li><li>Sem cartão para começar.</li></ul></div>
+      <div class="plan hl"><span class="when">Da criação ao fim da viagem</span><h3>Viagem ativa</h3><div class="price">R$ 19,90 <small>/mês</small></div><ul><li>Vale enquanto houver <b>uma ou mais viagens</b> em planejamento ou acontecendo. Duas viagens ao mesmo tempo continuam R$ 19,90.</li><li>Só quem organiza paga. <b>Convidados não pagam.</b></li><li>Teto: nunca mais que <b>R$ 199 em 12 meses</b>, perto do plano anual dos concorrentes.</li></ul></div>
+      <div class="plan"><span class="when">Quando a viagem acaba</span><h3>Memórias</h3><div class="price">R$ 4,90 <small>/mês</small></div><ul><li>Guarda viagens passadas, fotos, recordações, reservas e documentos.</li><li>Cobre o custo de armazenamento.</li><li>Ao criar uma viagem nova, volta para Viagem ativa (com aviso antes).</li></ul></div>
+    </div>
+    <div class="tl" style="margin-top:16px" aria-label="Exemplo de linha do tempo da cobrança">
+      <div class="g"><b>Out · Nov</b>1ª viagem (Latam), criada em 01/out, viagem de 14 a 27/nov: <b>R$ 0</b></div>
+      <div class="m"><b>Dez a Mar</b>Sem viagem nova: Memórias, <b>R$ 4,90/mês</b></div>
+      <div class="a"><b>Abr · Mai</b>Cria e faz a 2ª viagem: Viagem ativa, <b>R$ 19,90/mês</b></div>
+      <div class="m"><b>Jun em diante</b>Volta para Memórias, <b>R$ 4,90/mês</b></div>
+    </div>
+    <div class="three" style="margin-top:16px">
+      <div class="card"><span class="tag">Por que convidado não paga</span><p>O Tairu é um app de grupo: cada viagem traz 2, 3, 4 pessoas para dentro. Cobrar de todos trava o convite, que é o que faz o app crescer. Quem organiza é quem mais ganha com o app e quem decide usá-lo.</p></div>
+      <div class="card"><span class="tag">Por que um teto</span><p>Quem cria a viagem com muita antecedência pagaria R$ 19,90 por muitos meses de pouco uso. O teto de R$ 199 em 12 meses garante que o Tairu nunca sai mais caro que um plano anual dos concorrentes.</p></div>
+      <div class="card"><span class="tag">Cobrança simples</span><p>Mensal, no cartão. O mês em que a viagem acaba é cobrado inteiro como Viagem ativa; a partir do mês seguinte, Memórias. Sem fidelidade: cancela quando quiser.</p></div>
+    </div>
+  </section>
+
+  <section id="primeira">
+    <div class="sec-head">
+      <div class="sec-icon">🎁</div>
+      <div><h2>Primeira viagem grátis, <em>do começo ao fim</em></h2><p>Como funciona a promoção</p></div>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>Cria a viagem</h4><p>Sem cartão. Tudo liberado. No topo de "Minha assinatura": "Primeira viagem grátis até 27/11".</p></div>
+      <div class="step"><h4>7 dias antes do fim</h4><p>Aviso no app: "Sua viagem termina em 27/11. Depois, guardar suas memórias custa R$ 4,90 por mês."</p></div>
+      <div class="step"><h4>A viagem acaba</h4><p>A pessoa escolhe: <b>manter as memórias por R$ 4,90/mês</b> (aqui o cartão é pedido) ou não continuar.</p></div>
+      <div class="step"><h4>Se não continuar</h4><p>30 dias para baixar fotos e recordação. Depois, tudo é apagado, com aviso antes.</p></div>
+    </div>
+    <div class="two" style="margin-top:16px">
+      <div class="card"><span class="tag">Por que pedir o cartão só no fim</span><p>Pedir cartão para começar afasta quem só quer experimentar, e o Tairu precisa que a pessoa viva uma viagem inteira para entender o valor. No fim da viagem, com fotos e recordação dentro do app, é a hora em que guardar tudo por R$ 4,90 faz mais sentido.</p></div>
+      <div class="card"><span class="tag">A alternativa</span><p>Pedir o cartão no início converte mais quem já confia, mas reduz quem testa. Vale começar sem cartão e medir: se pouca gente continuar no fim da primeira viagem, testar pedir o cartão antes.</p></div>
+    </div>
+  </section>
+
+  <section id="exemplos">
+    <div class="sec-head">
+      <div class="sec-icon">🧮</div>
+      <div><h2>Quanto cada perfil paga <em>em 12 meses</em></h2><p>Exemplos</p></div>
+    </div>
+    <div class="matrix-wrap" style="padding:0;border:0;background:none;box-shadow:none">
+    <table class="comp">
+      <thead><tr><th>Perfil</th><th>Como usa</th><th class="r">Tairu em 12 meses</th><th class="r">Plano anual dos concorrentes</th></tr></thead>
+      <tbody>
+        <tr><td><b>Primeira viagem</b></td><td>Cria a viagem 2 meses antes e mantém as memórias depois</td><td class="r">R$ 49 <small>(0 + 10 × 4,90)</small></td><td class="r">R$ 152 a 306</td></tr>
+        <tr><td><b>Duas viagens por ano</b></td><td>Cada viagem fica ~2 meses ativa</td><td class="r">R$ 118,80 <small>(4 × 19,90 + 8 × 4,90)</small></td><td class="r">R$ 152 a 306</td></tr>
+        <tr><td><b>Planeja com antecedência</b></td><td>Uma viagem ativa por 8 meses</td><td class="r">R$ 178,80 <small>(8 × 19,90 + 4 × 4,90)</small></td><td class="r">R$ 152 a 306</td></tr>
+        <tr><td><b>Viaja o tempo todo</b></td><td>Sempre com uma viagem ativa</td><td class="r">R$ 199 <small>(teto)</small></td><td class="r">R$ 152 a 306</td></tr>
+        <tr><td><b>Convidado</b></td><td>Participa das viagens de outra pessoa</td><td class="r">R$ 0</td><td class="r">–</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Valores antes das taxas das lojas de aplicativo (App Store e Google Play ficam com uma parte de cada assinatura) e de impostos. Conferir a margem com esses descontos antes de fixar o preço.</p>
+  </section>
+
+  <section id="app">
+    <div class="sec-head">
+      <div class="sec-icon">📱</div>
+      <div><h2>Minha assinatura, <em>dentro do app</em></h2><p>O que a pessoa vê e como cancela</p></div>
+    </div>
+    <div class="two">
+      <div class="stack" style="display:flex;flex-direction:column;gap:12px">
+        <div class="card"><span class="tag">Onde fica</span><p>Na tela inicial, junto de "Meus documentos": <b>Minha assinatura</b>.</p></div>
+        <div class="card"><span class="tag">O que mostra</span><p>O momento atual e o valor (Primeira viagem grátis · Viagem ativa · Memórias), por que é esse valor, quando muda ("A partir de 28/11: R$ 4,90/mês"), a próxima cobrança, o cartão e o histórico de cobranças.</p></div>
+        <div class="card"><span class="tag">Cancelar</span><p>Um botão "Cancelar assinatura", sem esconder. Antes de confirmar, a pessoa vê o aviso ao lado e pode baixar fotos e recordações.</p></div>
+      </div>
+      <div class="warnbox" role="note">
+        <h4>⚠️ Ao cancelar, tudo será apagado</h4>
+        <p>Você continua com acesso até o fim do período já pago. Depois disso, <b>todas as suas viagens, roteiros, reservas, custos, fotos, recordações e documentos serão apagados da sua conta</b>, e isso não pode ser desfeito.</p>
+        <p>Seus convidados deixam de ver as viagens que você organizou.</p>
+        <p><b>Antes de cancelar, baixe suas memórias.</b></p>
+        <p style="font-size:12px;color:var(--muted);margin:0">Para confirmar, a pessoa marca "Entendi que tudo será apagado" e só então o botão "Cancelar e apagar tudo" fica ativo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="riscos">
+    <div class="sec-head">
+      <div class="sec-icon">⚠️</div>
+      <div><h2>O que pode dar errado <em>e como testar antes</em></h2><p>Riscos e validação</p></div>
+    </div>
+    <div class="three">
+      <div class="card"><span class="tag">Risco 1</span><h4>Cancelar quando a viagem acaba</h4><p>Sem viagem, a pessoa pode achar que não precisa mais do app. A recordação e as reservas guardadas (onde ficou, quanto gastou) são o motivo para continuar: 6 dos 11 participantes elogiaram a recordação sem ninguém perguntar.</p></div>
+      <div class="card"><span class="tag">Risco 2</span><h4>R$ 4,90 não cobrir o armazenamento</h4><p>Fotos são o que mais ocupa. Antes de fixar o valor, estimar com o time de desenvolvimento o custo de guardar uma viagem média. Se não fechar, limitar fotos por viagem no plano Memórias.</p></div>
+      <div class="card"><span class="tag">Risco 3</span><h4>"Cobrar pela viagem" não ser entendido</h4><p>O modelo é diferente do plano anual de sempre. A tela de assinatura precisa dizer, sempre, por que a pessoa paga aquele valor naquele mês e quando ele muda.</p></div>
+    </div>
+    <div class="prio" style="margin-top:16px">
+      <div class="pcol p0"><div class="h"><span class="b">1</span><span>com os 11 participantes</span></div><ul><li>Mostrar a proposta e perguntar: a partir de quanto fica caro? E barato demais para confiar?</li><li>Perguntar se manteriam as memórias por R$ 4,90 depois da viagem.</li></ul></div>
+      <div class="pcol p1"><div class="h"><span class="b">2</span><span>no protótipo</span></div><ul><li>Tela "Minha assinatura" no protótipo ajustado, para ver se o valor e o aviso de cancelamento são entendidos sem explicação.</li></ul></div>
+      <div class="pcol p2"><div class="h"><span class="b">3</span><span>no lançamento</span></div><ul><li>Medir quantos continuam depois da primeira viagem grátis e quantos voltam a ficar ativos ao criar a segunda.</li></ul></div>
+    </div>
+    <p class="note">Valores sugeridos para começar, a partir do preço de mercado. A decisão final é do time, e o modelo deve ser revisto depois dos primeiros meses de uso real.</p>
+  </section>
+
+</div>
+
+<footer>
+  TAIRU · Ciclo de Validação de 3 Meses, preparado por Adriana, Consultoria de Produto &amp; Estratégia.
+</footer>
+<script>
+  var sections = document.querySelectorAll('section[id]');
+  var links = document.querySelectorAll('.toc a');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        links.forEach(function(l){ l.classList.remove('active'); });
+        var active = document.querySelector('.toc a[href="#'+entry.target.id+'"]');
+        if(active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+  sections.forEach(function(s){ observer.observe(s); });
+</script>
+
+<script>
+(function(){
+  document.querySelectorAll('.nav-dropdown-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var dd = btn.closest('.nav-dropdown');
+      var wasOpen = dd.classList.contains('open');
+      document.querySelectorAll('.nav-dropdown.open').forEach(function(d){ d.classList.remove('open'); });
+      if(!wasOpen) dd.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function(){
+    document.querySelectorAll('.nav-dropdown.open').forEach(function(d){ d.classList.remove('open'); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.nav-dropdown.open').forEach(function(d){ d.classList.remove('open'); });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
