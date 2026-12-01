@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>TAIRU · Consultoria de Produto &amp; Estratégia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise de feedbacks do teste — Mês 3 | TAIRU</title>
 <style>
   :root{
     --bg-top:#F2D9B7;
@@ -17,6 +18,8 @@
     --text:#2B2A2E;
     --muted:#7A7468;
     --good:#3F6B4A;
+    --warn:#A67C1C;
+    --bad:#A02E3C;
   }
   *{box-sizing:border-box;}
   body{
@@ -25,10 +28,9 @@
     background-attachment:fixed;
     color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-    min-height:100vh;
-    padding:0 0 70px 0;
+    padding:0 0 90px 0;
   }
-  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
 
   .site-nav{
     position:sticky;top:0;z-index:300;background:#3B3630F0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -50,60 +52,225 @@
   .nav-dropdown-menu a.current{background:var(--accent);color:#fff;font-weight:700;}
   .site-nav .sep{color:#F2D9B766;}
 
-  header{padding:60px 32px 8px;text-align:center;}
+  header{padding:52px 32px 30px;text-align:center;}
   .eyebrow{
     display:inline-block;font-size:12px;letter-spacing:2px;font-weight:800;
-    color:var(--accent);text-transform:uppercase;margin-bottom:18px;
+    color:var(--accent);text-transform:uppercase;margin-bottom:16px;
     padding:7px 16px;border:1.5px solid var(--accent);border-radius:999px;background:#FFFFFFAA;
   }
-  h1{font-size:42px;margin:0 0 14px;color:#242229;font-weight:800;letter-spacing:-0.5px;}
-  header p.sub{color:#463F3A;font-size:15.5px;max-width:640px;margin:0 auto;line-height:1.65;}
+  h1{font-size:36px;margin:0 0 12px;color:#242229;font-weight:800;letter-spacing:-0.5px;}
+  header p.sub{color:#463F3A;font-size:15.5px;max-width:780px;margin:0 auto;line-height:1.6;}
+  .dl-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;background:#FFFFFFCC;border:1.5px solid var(--accent);padding:8px 16px;border-radius:999px;}
+  .dl-link:hover{background:var(--accent);color:#fff;}
 
-  .section-label{
-    max-width:1100px;margin:52px auto 0;padding:0 32px;
-    font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);
+  .toc-bar{
+    position:sticky;top:42px;z-index:100;margin-top:28px;
+    background:#EFE3CCE6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--card-border);box-shadow:0 4px 14px #00000014;
+  }
+  .toc{max-width:1000px;margin:0 auto;padding:12px 32px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .toc a{font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;background:#FFFFFFCC;border:1.5px solid var(--card-border);padding:7px 14px;border-radius:999px;}
+  .toc a:hover{border-color:var(--accent);}
+
+  section{margin:52px 0;scroll-margin-top:110px;}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .sec-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#FFFFFF;border:2px solid var(--accent);flex-shrink:0;}
+  .sec-head h2{font-size:22px;margin:0;color:#242229;}
+  .sec-head p{margin:2px 0 0;font-size:13px;color:var(--muted);}
+
+  .prose{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:18px 22px;font-size:13.5px;line-height:1.65;color:#3B3630;margin-bottom:14px;}
+
+  .placar-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px;}
+  .placar-stat{flex:1 1 150px;background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:16px 18px;text-align:center;box-shadow:0 2px 8px #00000010;}
+  .placar-stat .n{font-size:24px;font-weight:900;color:var(--accent);}
+  .placar-stat .l{font-size:10.5px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.4px;line-height:1.4;}
+
+  .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--card-border);box-shadow:0 2px 8px #00000010;margin-bottom:8px;}
+  table.data-table{width:100%;border-collapse:collapse;background:var(--card);min-width:640px;}
+  .data-table th{background:var(--accent);color:#fff;text-align:left;padding:11px 14px;font-size:11px;text-transform:uppercase;letter-spacing:0.4px;white-space:nowrap;}
+  .data-table td{padding:10px 14px;font-size:12.5px;line-height:1.5;color:#3B3630;border-top:1px solid var(--card-border);vertical-align:top;}
+  .data-table tr:nth-child(even) td{background:#FFFFFF77;}
+
+  .pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;}
+  .pill.revisto{background:#4A87CC1A;color:#2E5C8A;border:1px solid #4A87CC55;}
+  .pill.modificado{background:#A67C1C1A;color:var(--warn);border:1px solid #A67C1C55;}
+  .pill.novo{background:#3F6B4A1A;color:var(--good);border:1px solid #3F6B4A55;}
+
+  .pattern-list{display:flex;flex-direction:column;gap:12px;margin-bottom:8px;}
+  .pattern-item{display:flex;gap:14px;background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:14px 18px;align-items:flex-start;}
+  .pattern-num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .pattern-item.diverge .pattern-num{background:var(--bad);}
+  .pattern-item p{margin:0;font-size:13px;line-height:1.55;color:#3B3630;}
+  .pattern-item p b{color:var(--accent);}
+
+  .quote-block{background:#FFFFFFCC;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:14px 18px;margin:10px 0;font-size:13px;line-height:1.6;color:#3B3630;font-style:italic;}
+  .quote-block .attrib{display:block;margin-top:6px;font-style:normal;font-weight:700;color:var(--accent);font-size:11.5px;}
+
+  .conc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+  .conc-card{background:var(--card);border:1px solid var(--card-border);border-left:4px solid var(--accent);border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px #00000010;}
+  .conc-card .tag{font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:6px;display:block;}
+  .conc-card p{margin:0;font-size:12.5px;line-height:1.55;color:#3B3630;}
+
+  .gate-note{margin-top:14px;background:#FFFFFF;border:1px dashed var(--accent);border-radius:12px;padding:14px 18px;font-size:12.5px;line-height:1.6;color:#3B3630;}
+  .gate-note b{color:var(--bad);}
+  .gate-note.ok b{color:var(--good);}
+
+  .dir-box{background:linear-gradient(135deg,var(--accent-soft),#F7F0E4);border:1.5px solid var(--accent);border-radius:18px;padding:22px 26px;margin-top:18px;}
+  .dir-box .lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:var(--accent);margin-bottom:10px;display:block;}
+  .dir-box ul{margin:0;padding-left:20px;}
+  .dir-box li{font-size:13px;line-height:1.6;color:#242229;margin-bottom:10px;}
+  .dir-box li:last-child{margin-bottom:0;}
+  .dir-box li b{color:var(--accent);}
+
+  .steps3-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;}
+  .steps3-card{flex:1 1 220px;background:var(--card);border:1.5px solid var(--card-border);border-radius:18px;padding:22px;box-shadow:0 2px 8px #00000010;}
+  .steps3-num{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .steps3-card h3{font-size:16px;margin:0 0 6px;color:#242229;}
+  .steps3-card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0;}
+
+  /* fases do fluxo */
+  .fase-head{display:flex;align-items:center;gap:12px;margin:34px 0 16px;}
+  .fase-head .fase-badge{background:var(--accent);color:#fff;font-weight:900;font-size:12px;padding:6px 16px;border-radius:999px;white-space:nowrap;}
+  .fase-head .fase-desc{font-size:12.5px;color:var(--muted);}
+  .fase-head:first-child{margin-top:0;}
+
+  .flow-step{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:20px 24px;margin-bottom:16px;box-shadow:0 2px 10px #00000012;}
+  .flow-step-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;}
+  .flow-step-num{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .flow-step-title{font-size:15.5px;font-weight:800;color:#242229;margin:2px 0 0;}
+  .flow-step-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px;}
+  @media(max-width:760px){.flow-step-body{grid-template-columns:1fr;}}
+  .flow-step-col .lbl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);margin-bottom:6px;display:block;}
+  .flow-step-col p{margin:0;font-size:12.8px;line-height:1.6;color:#3B3630;}
+  .flow-step-col.defesa .lbl{color:var(--good);}
+
+  .fora-list{display:flex;flex-direction:column;gap:10px;}
+  .fora-item{background:var(--card);border:1px solid var(--card-border);border-left:4px solid var(--bad);border-radius:12px;padding:13px 18px;}
+  .fora-item .tt{font-size:13px;font-weight:800;color:var(--bad);margin-bottom:3px;}
+  .fora-item p{margin:0;font-size:12.5px;line-height:1.55;color:#3B3630;}
+
+  footer{max-width:1200px;margin:40px auto 0;padding:0 32px;color:#463F3A;font-size:12.5px;line-height:1.7;border-top:1px solid #ffffff55;padding-top:24px;}
+
+  /* números */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+  .stat{background:#FFFFFF;border:1px solid var(--card-border);border-radius:18px;padding:20px;text-align:center;}
+  .stat .n{font-size:40px;font-weight:900;color:var(--accent);line-height:1;}
+  .stat .l{font-size:11.5px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.4px;line-height:1.4;}
+
+  .parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .part{background:#FFFFFF99;border:1px solid var(--card-border);border-radius:16px;padding:16px 18px;}
+  .part .p{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px;}
+  .part h4{margin:0 0 4px;font-size:14px;color:#242229;}
+  .part p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;}
+
+  /* veredito */
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .vbox{border-radius:20px;padding:22px 24px;}
+  .vbox.ok{background:#3F6B4A12;border:1.5px solid #3F6B4A55;}
+  .vbox.no{background:var(--accent-soft);border:1.5px solid #9C2B4455;}
+  .vbox h3{margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.8px;}
+  .vbox.ok h3{color:var(--good);} .vbox.no h3{color:var(--accent);}
+  .vbox ul{margin:0;padding-left:18px;}
+  .vbox li{font-size:14px;line-height:1.5;margin-bottom:9px;color:#2B2A2E;}
+
+  /* barras */
+  .bars{display:flex;flex-direction:column;gap:12px;}
+  .bar{display:grid;grid-template-columns:260px 1fr 46px;align-items:center;gap:14px;}
+  .bar .lbl{font-size:13.5px;font-weight:700;color:#2B2A2E;line-height:1.3;}
+  .bar .lbl small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;}
+  .bar .track{height:22px;background:#FFFFFF;border:1px solid var(--card-border);border-radius:999px;overflow:hidden;}
+  .bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--good),#6E9A78);}
+  .bar.neg .fill{background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+  .bar .v{font-size:14px;font-weight:900;color:#242229;text-align:right;}
+
+  /* matriz */
+  .matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;}
+  .matrix th{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;padding:6px 4px;text-align:center;white-space:nowrap;}
+  .matrix th.prob{text-align:left;}
+  .matrix td{padding:7px 4px;border-top:1px solid var(--card-border);text-align:center;}
+  .matrix td.prob{text-align:left;font-weight:700;color:#2B2A2E;padding-right:12px;}
+  .matrix td.tot{font-weight:900;color:var(--accent);}
+  .dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--accent);}
+  .dot.half{background:transparent;border:2.5px solid var(--accent);}
+  .dot.none{background:#E9DFCC;width:8px;height:8px;}
+  .legend{margin-top:12px;font-size:11.5px;color:var(--muted);display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+
+  /* cards de tela */
+  .two{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .card{background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:16px 18px;}
+  .card .tag{font-size:10.5px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:6px;}
+  .card.good .tag{color:var(--good);}
+  .card h4{margin:0 0 6px;font-size:14.5px;color:#242229;}
+  .card p{margin:0;font-size:12.8px;line-height:1.5;color:#3B3630;}
+  .stack{display:flex;flex-direction:column;gap:12px;}
+  .quote{background:#FFFFFFCC;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:12px 16px;font-size:13.5px;line-height:1.5;color:#3B3630;font-style:italic;}
+  .quote b{display:block;margin-top:5px;font-style:normal;font-size:11.5px;color:var(--accent);}
+  .names{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .name-opt{background:#FFFFFF;border:1.5px solid var(--card-border);border-radius:14px;padding:12px 16px;min-width:150px;}
+  .name-opt .w{font-size:17px;font-weight:900;color:#242229;}
+  .name-opt .who{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .name-opt.top{border-color:var(--accent);background:var(--accent-soft);}
+
+  /* espectro colaboração */
+  .spectrum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .spec{background:#FFFFFF;border:1px solid var(--card-border);border-radius:16px;padding:16px;}
+  .spec .icon{font-size:22px;margin-bottom:6px;}
+  .spec h4{margin:0 0 4px;font-size:14px;}
+  .spec p{margin:0;font-size:12.5px;color:#3B3630;line-height:1.45;}
+  .spec .who{margin-top:8px;font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.4px;}
+
+  /* split compartilhar */
+  .split{display:flex;height:44px;border-radius:12px;overflow:hidden;border:1px solid var(--card-border);margin:8px 0 6px;}
+  .split div{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#fff;}
+
+  /* bugs */
+  .buglist{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .bug{background:#FFFFFF;border:1px solid var(--card-border);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;}
+  .bug h4{margin:0 0 3px;font-size:13.5px;color:#242229;}
+  .bug p{margin:0;font-size:12.3px;color:#3B3630;line-height:1.45;}
+  .sev{float:right;font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;}
+  .sev.m{background:var(--warn);}
+
+  /* ideias */
+  .ideas{display:flex;flex-wrap:wrap;gap:10px;}
+  .idea{background:#FFFFFF;border:1.5px solid var(--card-border);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:700;color:#2B2A2E;}
+  .idea small{font-weight:600;color:var(--muted);margin-left:4px;}
+
+  /* prioridades */
+  .prio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .pcol{border-radius:18px;padding:18px 20px;background:#FFFFFF;border:1px solid var(--card-border);}
+  .pcol .h{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .pcol .b{font-size:12px;font-weight:900;color:#fff;padding:5px 12px;border-radius:999px;}
+  .pcol.p0 .b{background:var(--accent);} .pcol.p1 .b{background:var(--warn);} .pcol.p2 .b{background:var(--bg-bottom);}
+  .pcol .h span{font-size:12px;color:var(--muted);font-weight:700;}
+  .pcol ul{margin:0;padding-left:18px;}
+  .pcol li{font-size:13px;line-height:1.45;margin-bottom:8px;}
+  .note{margin-top:16px;font-size:12px;color:var(--muted);line-height:1.5;}
+
+
+  /* componentes desta página */
+  .grow{}
+  .lead{font-size:14px;color:#463F3A;line-height:1.6;margin:0 0 18px;}
+  .box{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:22px 24px;box-shadow:0 2px 10px #00000012;}
+  @media (max-width:900px){
+    .stats,.parts,.spectrum,.prio,.three,.two,.verdict,.buglist{grid-template-columns:1fr !important;}
+    .bar{grid-template-columns:1fr;}
+    .matrix-wrap{overflow-x:auto;}
   }
 
-  .hero-grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;
-    margin-top:16px;
-  }
-
-  .hero-card{
-    position:relative;background:var(--card);border:1px solid var(--card-border);border-radius:24px;
-    padding:32px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--text);
-    box-shadow:0 4px 18px #00000016;transition:transform .18s ease, box-shadow .18s ease;
-  }
-  a.hero-card:hover{transform:translateY(-5px);box-shadow:0 18px 36px #00000022;}
-
-  .hero-top{display:flex;align-items:center;gap:14px;}
-  .hero-icon{
-    width:52px;height:52px;border-radius:15px;background:#FFFFFF;border:2px solid var(--accent);
-    display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;
-  }
-  .hero-title{font-size:20px;font-weight:800;color:#242229;line-height:1.3;}
-
-  .hero-desc{font-size:13.5px;line-height:1.6;color:var(--muted);}
-
-  .hero-status{
-    align-self:flex-start;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px;
-    display:inline-flex;align-items:center;gap:6px;
-  }
-  .hero-status.done{background:#3F6B4A1A;color:var(--good);border:1px solid #3F6B4A55;}
-  .hero-status.progress{background:#9C2B441A;color:var(--accent);border:1px solid #9C2B4455;}
-
-  .hero-progress-track{height:8px;background:#FFFFFF77;border:1px solid var(--card-border);border-radius:999px;overflow:hidden;margin-top:2px;}
-  .hero-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;}
-
-  .hero-cta{font-size:13.5px;font-weight:800;color:var(--accent);margin-top:4px;}
-
-  footer{max-width:1100px;margin:56px auto 0;padding:0 32px;color:#463F3A;font-size:12px;line-height:1.6;text-align:center;}
+  .sec-head h2 em{font-style:normal;color:var(--accent);}
+  section .stats,section .parts,section .verdict,section .three,section .two,section .spectrum,section .buglist,section .prio{margin-bottom:6px;}
+  section .matrix-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:14px 18px;box-shadow:0 2px 8px #00000010;}
+  section .bars{background:var(--card);border:1px solid var(--card-border);border-radius:16px;padding:20px 22px;box-shadow:0 2px 8px #00000010;}
+  .toc a.active{background:var(--accent);color:#fff;border-color:var(--accent);}
 </style>
 </head>
 <body>
 
 <nav class="site-nav">
-  <a href="index.html" class="current">🏠 Home</a>
+  <a href="index.html">🏠 Home</a>
   <div class="nav-dropdown">
     <button class="nav-dropdown-btn" type="button">📋 Diagnóstico <span class="car">▾</span></button>
     <div class="nav-dropdown-menu">
@@ -116,55 +283,371 @@
     </div>
   </div>
   <div class="nav-dropdown">
-    <button class="nav-dropdown-btn" type="button">🧪 Ciclo de Validação <span class="car">▾</span></button>
+    <button class="nav-dropdown-btn current" type="button">🧪 Ciclo de Validação <span class="car">▾</span></button>
     <div class="nav-dropdown-menu">
       <a href="12-capa-ciclo-validacao.html">🗺️ Visão geral (3 meses)</a>
       <a href="13-validacao-icp-mes1.html">🧭 Mês 1 · Validação do ICP</a>
       <a href="14-fluxo-proposto-mes2.html">🎨 Fluxo Proposto</a>
-      <a href="15-teste-usabilidade-mes2.html">📊 Mês 3 · Análise de feedbacks</a>
+      <a href="15-teste-usabilidade-mes2.html" class="current">📊 Mês 3 · Análise de feedbacks</a>
     </div>
   </div>
 </nav>
 
 <header>
-  <span class="eyebrow">TAIRU · Consultoria de Produto &amp; Estratégia</span>
-  <h1>TAIRU</h1>
-  <p class="sub">Acompanhamento estratégico do produto TAIRU: primeiro um raio-X do que já existe (usabilidade, mercado e feedback de usuários), depois um ciclo de validação de 3 meses com o público real — sem desenvolver software até que valha a pena.</p>
+  <span class="eyebrow">Ciclo de Validação TAIRU · Mês 3 · Etapa 1 de 3</span>
+  <h1>Análise de feedbacks do teste</h1>
+  <p class="sub">O que 11 pessoas fizeram, sentiram e onde tropeçaram ao organizar uma viagem pela América Latina no protótipo navegável do Tairu, em sessões ao vivo no próprio celular, de 27/out a 30/nov/2026.</p>
 </header>
 
-<div class="section-label">Comece por aqui</div>
-
-<div class="wrap">
-  <div class="hero-grid">
-
-    <a class="hero-card" href="00-capa-diagnostico-tairu.html">
-      <div class="hero-top">
-        <div class="hero-icon">📋</div>
-        <div class="hero-title">Diagnóstico Inicial</div>
-      </div>
-      <div class="hero-desc">Raio-X estratégico do produto: usabilidade, mercado e gaps de diferenciação, feedback de usuários reais e proposta de modelo de trabalho — seis frentes de análise, tudo já disponível.</div>
-      <span class="hero-status done">✓ Concluído · 6 de 6 frentes</span>
-      <div class="hero-progress-track"><div class="hero-progress-fill" style="width:100%"></div></div>
-      <span class="hero-cta">Abrir diagnóstico →</span>
-    </a>
-
-    <a class="hero-card" href="12-capa-ciclo-validacao.html">
-      <div class="hero-top">
-        <div class="hero-icon">🧪</div>
-        <div class="hero-title">Ciclo de Validação — 3 Meses</div>
-      </div>
-      <div class="hero-desc">Validar antes de construir: confirmar o ICP e a proposta de valor, desenhar o protótipo e testar o fluxo com o público real, em três meses de trabalho.</div>
-      <span class="hero-status progress">🔄 Em andamento · Mês 3, etapa 1 de 3</span>
-      <div class="hero-progress-track"><div class="hero-progress-fill" style="width:77.8%"></div></div>
-      <span class="hero-cta">Abrir ciclo de validação →</span>
-    </a>
-
+<div class="toc-bar">
+  <div class="toc">
+    <a href="#metodo">🧪 Como foi o teste</a>
+    <a href="#veredito">⚖️ Veredito</a>
+    <a href="#funcionou">💚 O que funcionou</a>
+    <a href="#tropecos">🗺️ Mapa dos tropeços</a>
+    <a href="#central">🧳 Central</a>
+    <a href="#roteiro">🗓️ Roteiro</a>
+    <a href="#grupo">👥 Planejar em grupo</a>
+    <a href="#custos">💸 Custos</a>
+    <a href="#memorias">📸 Memórias</a>
+    <a href="#bugs">🐞 Bugs</a>
+    <a href="#ideias">💡 Ideias</a>
+    <a href="#proximos">➡️ Próximos ajustes</a>
+    <a href="#ressalvas">⚠️ Ressalvas</a>
   </div>
 </div>
 
+<div class="wrap">
+
+  <section id="metodo">
+    <div class="sec-head">
+      <div class="sec-icon">🧪</div>
+      <div><h2>Uma viagem em quatro momentos</h2><p>Como foi o teste</p></div>
+    </div>
+    <div class="prose">Cada participante espelhou a tela do próprio celular na chamada e cumpriu tarefas narradas pela moderadora, sempre no mesmo cenário: Buenos Aires, Santiago e San Pedro de Atacama, de 14 a 27/nov, com dois amigos. As sessões da Elba (19/nov) e da Vera (30/nov) entraram depois da primeira versão desta análise e já estão somadas em todos os números.</div>
+    <div class="stats">
+      <div class="stat"><div class="n">11</div><div class="l">sessões<br>(40 a 90 min)</div></div>
+      <div class="stat"><div class="n">11/11</div><div class="l">chegaram ao fim<br>das 4 partes</div></div>
+      <div class="stat"><div class="n">3 · 5</div><div class="l">Android · iPhone<br>(3 não identificados)</div></div>
+      <div class="stat"><div class="n">9/11</div><div class="l">tropeçaram no<br>nome "Central"</div></div>
+    </div>
+    <div class="parts">
+      <div class="part"><div class="p">1</div><h4>Organizar sozinho</h4><p>Criar a viagem, perfil, convidar amigos, subir vouchers, escolher o que fazer, ver no mapa.</p></div>
+      <div class="part"><div class="p">2</div><h4>Uma semana antes</h4><p>Ver o que os amigos adicionaram e lançaram de gastos.</p></div>
+      <div class="part"><div class="p">3</div><h4>Durante a viagem</h4><p>Ver o dia, mudar a programação, lançar um jantar dividido, converter moeda.</p></div>
+      <div class="part"><div class="p">4</div><h4>Depois</h4><p>Rever uma viagem passada e gerar a recordação.</p></div>
+    </div>
+  </section>
+
+  <section id="veredito">
+    <div class="sec-head">
+      <div class="sec-icon">⚖️</div>
+      <div><h2>A proposta convence. <em>O atrito está em nomes e em achar as coisas.</em></h2><p>Em uma frase</p></div>
+    </div>
+    <div class="prose">Ninguém travou de vez e todos disseram que usariam. Os tropeços se repetem em poucos pontos, e quase todos se resolvem sem mudar o fluxo.</div>
+    <div class="verdict">
+      <div class="vbox ok">
+        <h3>✓ Funcionou</h3>
+        <ul>
+          <li><b>Voucher que preenche sozinho</b>, o momento "uau" do teste</li>
+          <li><b>Eventos nas datas da viagem</b>, algo que ninguém acha sozinho</li>
+          <li><b>Mapa por dia</b> para ver se o roteiro faz sentido</li>
+          <li><b>Rateio + conversor no mesmo lugar</b>, substitui o Tricount</li>
+          <li><b>"Pulei" × "tirar do roteiro"</b>, bem entendido por quase todos</li>
+          <li>Interface "limpa, direta, sem distração"</li>
+        </ul>
+      </div>
+      <div class="vbox no">
+        <h3>✕ Atrapalhou</h3>
+        <ul>
+          <li><b>"Central"</b>: só faz sentido depois de explicado</li>
+          <li><b>Achar as abas e o "adicionar lugar"</b> dentro do Roteiro</li>
+          <li><b>Sugestões dos amigos</b>: falta recusar e responder</li>
+          <li><b>Ordem do dia</b>: evento com hora marcada fora do lugar</li>
+          <li><b>Custo da viagem passada</b> escondido no fim da página</li>
+          <li><b>Bugs</b>: recarregar apaga tudo, mudar a data não funciona</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="funcionou">
+    <div class="sec-head">
+      <div class="sec-icon">💚</div>
+      <div><h2>Elogios espontâneos, <em>sem a moderadora perguntar</em></h2><p>O que mais gostaram</p></div>
+    </div>
+    <div class="prose">Quantos dos 11 participantes elogiaram cada recurso por conta própria. O mapa por dia lidera; o voucher teve os elogios mais enfáticos.</div>
+    <div class="bars">
+      <div class="bar"><div class="lbl">Mapa por dia<small>"isso aqui muda a vida"</small></div><div class="track"><div class="fill" style="width:64%"></div></div><div class="v">7</div></div>
+      <div class="bar"><div class="lbl">Leitura automática do voucher<small>"pulo do gato" · "nossa, sensacional"</small></div><div class="track"><div class="fill" style="width:55%"></div></div><div class="v">6</div></div>
+      <div class="bar"><div class="lbl">Rateio + conversor juntos<small>"rateio sempre dá problema"</small></div><div class="track"><div class="fill" style="width:55%"></div></div><div class="v">6</div></div>
+      <div class="bar"><div class="lbl">Recordação / foto na parada<small>"já fica catalogado no lugar"</small></div><div class="track"><div class="fill" style="width:55%"></div></div><div class="v">6</div></div>
+      <div class="bar"><div class="lbl">Eventos nas datas da viagem<small>"coisas que a gente não tem acesso"</small></div><div class="track"><div class="fill" style="width:45%"></div></div><div class="v">5</div></div>
+    </div>
+  </section>
+
+  <section id="tropecos">
+    <div class="sec-head">
+      <div class="sec-icon">🗺️</div>
+      <div><h2>Quem esbarrou em quê</h2><p>Mapa dos tropeços</p></div>
+    </div>
+    <div class="matrix-wrap">
+    <table class="matrix">
+      <thead><tr><th class="prob">Problema</th><th>Emiliano</th><th>Beta</th><th>Luis</th><th>Nelson</th><th>Bia</th><th>Nando*</th><th>Pri</th><th>Beto</th><th>Lu</th><th>Elba</th><th>Vera</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td class="prob">"Central" não é claro</td><td><i class="dot half"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot half"></i></td><td><i class="dot"></i></td><td class="tot">9</td></tr>
+        <tr><td class="prob">Sugestões dos amigos: falta recusar / ver ali</td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot half"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot half"></i></td><td><i class="dot"></i></td><td class="tot">7</td></tr>
+        <tr><td class="prob">Custo da viagem passada escondido</td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td class="tot">7</td></tr>
+        <tr><td class="prob">Achar abas / "adicionar lugar" no Roteiro</td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot half"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot half"></i></td><td class="tot">4</td></tr>
+        <tr><td class="prob">Dia cheio demais / distribuição estranha</td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot half"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot half"></i></td><td><i class="dot none"></i></td><td class="tot">4</td></tr>
+        <tr><td class="prob">"Sugestões" × "Dicas" confundem</td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot half"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td class="tot">6</td></tr>
+        <tr><td class="prob">Rateio: "devo para quem?"</td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot half"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot half"></i></td><td><i class="dot"></i></td><td class="tot">4</td></tr>
+        <tr><td class="prob">Ordem do dia com evento de hora marcada</td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot half"></i></td><td class="tot">2</td></tr>
+        <tr><td class="prob">Onde cadastrar cada trecho de transporte</td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot half"></i></td><td><i class="dot none"></i></td><td class="tot">2</td></tr>
+        <tr><td class="prob">Nome da viagem × destinos (pôs tudo numa linha)</td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td class="tot">2</td></tr>
+      <tr><td class="prob">Campo que o voucher não leu passa despercebido</td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot none"></i></td><td><i class="dot"></i></td><td><i class="dot none"></i></td><td class="tot">1</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="legend">
+      <span><i class="dot"></i> esbarrou</span>
+      <span><i class="dot half"></i> hesitou / comentou de leve</span>
+      <span><i class="dot none"></i> não teve problema ou não comentou</span>
+      <span>* Nando é o cliente do Tairu, não um usuário do público-alvo</span>
+    </div>
+  </section>
+
+  <section id="central">
+    <div class="sec-head">
+      <div class="sec-icon">🧳</div>
+      <div><h2>Ninguém procura "Central". <em>Todo mundo acha pela malinha.</em></h2><p>Tropeço nº 1 · Central</p></div>
+    </div>
+    <div class="prose">Beto, Lu e Pri foram primeiro em Custos e Roteiro. O ícone salvou, a palavra não. O conteúdo (transporte, hospedagem, outros) foi entendido assim que abriram.</div>
+    <div class="two">
+      <div class="stack">
+        <div class="quote">"A malinha, o ícone ajuda mais do que a palavra. Eu fui mais pelo ícone."<b>Beta</b></div>
+        <div class="quote">"Central ainda é uma palavra que tem um pedregulho no pensamento."<b>Bia</b></div>
+        <div class="quote">"Aquele menuzinho inicial, a palavra central, aquilo ainda me incomodou."<b>Pri</b></div>
+        <div class="quote">"Para mim é novo, mas não é difícil de entender."<b>Elba, que avisou que a pergunta a induziu</b></div>
+        <div class="quote">"Eu não sei o que é esse Central." Foi primeiro no Roteiro.<b>Vera</b></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:12px"><span class="tag">Nomes sugeridos pelos participantes</span>
+          <div class="names">
+            <div class="name-opt top"><div class="w">Reservas</div><div class="who">Lu · Luis (com ressalva) · Vera*</div></div>
+            <div class="name-opt top"><div class="w">Minhas reservas</div><div class="who">Bia</div></div>
+            <div class="name-opt"><div class="w">Viagem</div><div class="who">Luis</div></div>
+          </div>
+        </div>
+        <div class="card"><span class="tag">Atenção</span><p>"Reservas" sozinho soa como algo que ainda vai ser reservado (Bia). Luis achou que limitaria o que cabe em Outros (seguro, ingresso, passeio). Outro ponto: carro alugado e trem não ficaram óbvios em nenhuma categoria. Para a Elba, aluguel de carro é um serviço, junto de seguro e ingresso, e não transporte. *A Vera aprovou "Reservas" quando a moderadora sugeriu ("é exatamente isso"), sem chegar ao nome sozinha.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roteiro">
+    <div class="sec-head">
+      <div class="sec-icon">🗓️</div>
+      <div><h2>As sugestões agradam. <em>Achar e ordenar, nem tanto.</em></h2><p>Roteiro · sugestões e agenda</p></div>
+    </div>
+    <div class="three">
+      <div class="card"><span class="tag">Descoberta</span><h4>As abas somem ao rolar</h4><p>Emiliano e Luis não acharam o roteiro montado nem o "adicionar lugar por conta própria" sem rolar até o topo. Nelson pediu um índice por categoria em vez de rolar a lista inteira, e uma cor por tipo de lugar.</p></div>
+      <div class="card"><span class="tag">Nomes</span><h4>"Sugestões" × "Dicas"</h4><p>As duas palavras parecem a mesma coisa (Nando). A expectativa para Dicas era algo ligado ao roteiro, como clima e destaques (Beta, Pri). A Lu quer poder buscar dentro das Dicas. A Elba esperava a dica de cada atração e sugeriu chamar a seção de "Informações úteis". A Vera chegou sozinha em "Informações": "dica parece que vão te dar um truque; metrô, horário e câmbio são informação".</p></div>
+      <div class="card"><span class="tag">Informação</span><h4>Faltam avaliação, preço e horário</h4><p>Nas atrações sugeridas, mostrar a avaliação em estrelas, a faixa de preço ($), horário de funcionamento, valor do ingresso, serve para jantar ou café (Beta). O Don Julio pareceu caro para um orçamento "moderado" (Emiliano). Link para a fonte do evento (Pri). A Vera não sabia o que era o El Desnivel nem de que era o Festival Sabores, e pediu um link para ler mais.</p></div>
+      <div class="card"><span class="tag">Ordem do dia</span><h4>A hora marcada embaralha</h4><p>"10h Feira de San Telmo" aparece no topo, mas a parada 1 é a Recoleta (Pri). O evento das 20h abre o dia (Beta). Querem ordem cronológica estrita e poder reordenar as paradas. A Vera pediu dividir o dia em manhã, tarde e noite, "não precisa ser 6h20", para encaixar o almoço.</p></div>
+      <div class="card"><span class="tag">Distribuição</span><h4>Dias cheios demais</h4><p>Com ritmo "moderado", alguns dias ficaram lotados (Nelson, Nando, Beto). Sugestão: avisar quando o dia passa do ritmo escolhido ("você pôs 3 parques num dia", Bia).</p></div>
+      <div class="card good"><span class="tag">Funcionou</span><h4>Bloqueio por horário de voo</h4><p>"Nesse horário vocês já vão estar a caminho" foi elogiado (Nelson, Emiliano, Lu). A lógica de proximidade do mapa foi entendida por quase todos. A Elba mudou um passeio de dia sem ajuda.</p></div>
+    </div>
+  </section>
+
+  <section id="grupo">
+    <div class="sec-head">
+      <div class="sec-icon">👥</div>
+      <div><h2>Todos querem colaborar, <em>mas cada um imaginou um jeito</em></h2><p>Planejar em grupo</p></div>
+    </div>
+    <div class="prose">As notificações ("entraram, adicionaram itens, lançaram gastos") foram claras para todos. A divergência está no que acontece com o que os amigos sugerem.</div>
+    <div class="spectrum">
+      <div class="spec"><div class="icon">🙅</div><h4>Poder recusar</h4><p>"Faltou eu poder falar: não vamos." Hoje só dá para aceitar ou ignorar.</p><div class="who">Beta · Nando · Beto</div></div>
+      <div class="spec"><div class="icon">👀</div><h4>Ver tudo, com filtro</h4><p>Todos veem tudo de todos, com a opção "só os meus". Saber o que o outro pretende fazer ajuda a combinar o tempo livre e os programas separados.</p><div class="who">Pri · Vera</div></div>
+      <div class="spec"><div class="icon">🗳️</div><h4>Juntar e decidir</h4><p>Cada um põe o que quer, depois o grupo escolhe o que fica ou sugere outro dia.</p><div class="who">Beto · Luis · Elba</div></div>
+      <div class="spec"><div class="icon">✅</div><h4>Do jeito que está</h4><p>"Eu fecho o principal, passagem e hotel, e falo: vocês têm até terça para incluir lá." Assíncrono, sem reunião.</p><div class="who">Lu · Bia · Luis (depois de pensar)</div></div>
+    </div>
+    <div class="three" style="margin-top:16px">
+      <div class="quote">"Eu esperaria que tivesse ali onde está me mostrando, e não ir até o roteiro."<b>Luis, sobre ver as contribuições na tela inicial</b></div>
+      <div class="quote">"Acho que eu devia ter decidido isso lá atrás: é um roteiro único ou cada um faz o seu?"<b>Beta</b></div>
+      <div class="quote">"Eu não alterava o meu roteiro por causa do dela." Sugestão dos amigos à parte, como "roteiro sugerido", sem remanejar o dia já montado.<b>Elba</b></div>
+    </div>
+  </section>
+
+  <section id="custos">
+    <div class="sec-head">
+      <div class="sec-icon">💸</div>
+      <div><h2>A dor real do grupo. <em>Faltam só alguns ajustes de clareza.</em></h2><p>Custos, rateio e conversor</p></div>
+    </div>
+    <div class="two">
+      <div class="stack">
+        <div class="quote">"Não tive uma viagem com alguém em que eu não tive alguma dor. É uma incheção de saco pegar as notinhas."<b>Lu</b></div>
+        <div class="quote">"Isso vai me animar a fazer o que eu fazia antes: saber exatamente quanto eu gastei por dia."<b>Bia</b></div>
+        <div class="card good"><span class="tag">Funcionou</span><p>Lançar gasto com foto da nota, dividir com quem foi e ver o saldo. Luis e Lu compararam com o Tricount e preferiram ter conversor e rateio juntos.</p></div>
+      </div>
+      <div class="stack">
+        <div class="card"><span class="tag">Ajustar</span><h4>"Devo para quem?"</h4><p>Com 3 ou mais pessoas, o saldo não diz a quem pagar (Lu). Tocar no próprio nome deveria filtrar os lançamentos (Pri). Beto estranhou um saldo. A Elba concordou quando a moderadora levantou o ponto e comparou com o Splitwise. A Vera, sozinha: "Eu devo 33 para quem?"</p></div>
+        <div class="card"><span class="tag">Ajustar</span><h4>Conversor ≠ gasto</h4><p>O saque convertido virou gasto sem a Beta pedir: "é o dinheiro que estou levando". Ela sentiu falta da forma de pagamento (dinheiro, cartão, voucher).</p></div>
+        <div class="card"><span class="tag">Ideias</span><h4>Gasto por dia e moeda única</h4><p>Resumo diário para controlar o orçamento (Bia). Ver tudo convertido para uma moeda só (Emiliano, Luis).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="memorias">
+    <div class="sec-head">
+      <div class="sec-icon">📸</div>
+      <div><h2>A recordação divide. <em>O custo escondido incomoda.</em></h2><p>Viagens passadas e recordação</p></div>
+    </div>
+    <div class="two">
+      <div>
+        <div class="card" style="margin-bottom:12px">
+          <span class="tag">Compartilharia a recordação?</span>
+          <div class="split">
+            <div style="flex:6;background:var(--good)">Sim · 6</div>
+            <div style="flex:4;background:var(--accent)">Não em rede · 4</div>
+            <div style="flex:1;background:var(--muted)">?</div>
+          </div>
+          <p style="font-size:12px;color:var(--muted)">Sim: Beta, Luis, Nelson, Beto, Lu (com a família), Elba. Não: Emiliano, Bia, Nando, Vera, que usariam para si ou mandariam a um amigo ("adoraria ter para mim", Vera).</p>
+        </div>
+        <div class="quote">"Se eu subir tudo isso de story, estou flodando a timeline de todo mundo. Um vídeo mais curto, tipo Spotify."<b>Beto</b></div>
+        <div class="quote">"Eu prefiro na lata. Quanto custou deveria estar logo de cara."<b>Bia</b></div>
+      </div>
+      <div class="stack">
+        <div class="card"><span class="tag">Ajustar</span><h4>"Quanto custou" no topo ou em atalho</h4><p>Luis, Bia, Nelson, Nando, Elba e Vera procuraram e só acharam no fim. Pri e Lu acharam ok, porque a página é para lembrar. Vale um atalho no topo.</p></div>
+        <div class="card"><span class="tag">Ajustar</span><h4>Critério da pré-seleção de fotos</h4><p>Luis não entendeu por que algumas fotos já vinham marcadas. Pri quer "escolher todas". Lu não sabia se a recordação fica salva. A Elba estranhou Porto já vir selecionada.</p></div>
+        <div class="card"><span class="tag">Ajustar</span><h4>Descrição de cada lugar</h4><p>Hoje a recordação mostra só o nome do lugar. O Nando quer uma memória "precisa": o que era e onde ficava cada lugar, e quanto gastou ali, para poder indicar a amigos. A Vera quer o mesmo para a hospedagem: "se alguém pergunta onde eu fiquei em Tóquio, não lembro".</p></div>
+        <div class="card"><span class="tag">Barreira</span><h4>Subir foto à mão</h4><p>"Muito difícil as pessoas ficarem subindo fotos." Beto sugere importar da galeria e dar um incentivo. Luis duvida que teria disciplina. A Elba prefere a galeria do celular e só usaria para compartilhar com o grupo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bugs">
+    <div class="sec-head">
+      <div class="sec-icon">🐞</div>
+      <div><h2>O que quebrou durante os testes</h2><p>Bugs do protótipo</p></div>
+    </div>
+    <div class="prose">Problemas do protótipo, não do conceito. Corrigir antes da próxima rodada para não contaminar o resultado.</div>
+    <div class="buglist">
+      <div class="bug"><span class="sev">Alta</span><h4>Puxar a tela recarrega e apaga tudo</h4><p>Nelson, Bia e Vera refizeram a viagem. A Bia e a Vera passaram a ter medo de rolar a tela ("que medo de mexer errado"). Nas sessões seguintes foi preciso avisar antes, e mesmo avisada a Vera perdeu os dados uma vez.</p></div>
+      <div class="bug"><span class="sev">Alta</span><h4>Mudar a data de um item</h4><p>Não mudou (Beto) ou trocou o lugar dela pelo da Marina (Lu).</p></div>
+      <div class="bug"><span class="sev">Alta</span><h4>Contribuições dos amigos não aparecem no Safari</h4><p>Luis não viu o que a Marina adicionou.</p></div>
+      <div class="bug"><span class="sev m">Média</span><h4>Tela abre no meio, não no topo</h4><p>Beta, Nelson e Luis precisaram rolar para achar as abas.</p></div>
+      <div class="bug"><span class="sev m">Média</span><h4>Saldo do rateio confuso</h4><p>"Paguei 4.708 e minha parte foi 4.741" (Beto). A Vera estranhou exatamente o mesmo saldo.</p></div>
+      <div class="bug"><span class="sev m">Média</span><h4>Leitura da nota sem valor · voucher em PDF</h4><p>A nota do Don Julio veio sem preço. O PDF não foi achado no Android (Emiliano). Imagem funciona melhor.</p></div>
+      <div class="bug"><span class="sev m">Média</span><h4>Campo que o voucher não leu passa despercebido</h4><p>O "450" de exemplo no Custo pareceu vir do voucher, e a Elba procurou esse valor no bilhete. Campo vazio precisa ficar evidente, e o exemplo não pode parecer um valor.</p></div>
+      <div class="bug"><span class="sev m">Média</span><h4>Nota anexada não abre</h4><p>Depois de anexar a foto da nota no gasto, a Vera tocou no arquivo e não conseguiu ver a imagem.</p></div>
+      <div class="bug"><span class="sev m">Média</span><h4>Mesmo lugar duas vezes no dia</h4><p>A Feira de San Telmo entrou como evento e como lugar no mesmo dia (Elba).</p></div>
+    </div>
+  </section>
+
+  <section id="ideias">
+    <div class="sec-head">
+      <div class="sec-icon">💡</div>
+      <div><h2>Pedidos novos, <em>para o backlog</em></h2><p>Ideias que surgiram</p></div>
+    </div>
+    <div class="prose">Nenhum apareceu em mais de 2 pessoas. Ficam registrados para avaliar depois, sem entrar no protótipo agora.</div>
+    <div class="ideas">
+      <span class="idea">🌦️ Previsão do tempo por dia <small>Beta · Pri</small></span>
+      <span class="idea">🧭 Fase exploratória: testar ordem e duração dos destinos <small>Beta</small></span>
+      <span class="idea">📄 Exportar PDF com reservas para offline <small>Pri</small></span>
+      <span class="idea">💳 Forma de pagamento no gasto <small>Beta</small></span>
+      <span class="idea">📊 Resumo de gasto por dia <small>Bia</small></span>
+      <span class="idea">🔎 Busca / IA dentro das Dicas <small>Lu</small></span>
+      <span class="idea">🔗 Link para a fonte do evento <small>Pri</small></span>
+      <span class="idea">✍️ Anotação livre nas memórias <small>Pri</small></span>
+      <span class="idea">📍 Memória com endereço e gasto por lugar <small>Nando</small></span>
+      <span class="idea">🎬 Recordação em vídeo curto <small>Beto</small></span>
+      <span class="idea">🖼️ Importar fotos da galeria automaticamente <small>Beto</small></span>
+      <span class="idea">📚 Fotolivro impresso <small>Beta</small></span>
+      <span class="idea">🎨 Cores do mapa acessíveis a daltônicos <small>Lu</small></span>
+      <span class="idea">🎼 Filtros finos de eventos <small>Nando</small></span>
+      <span class="idea">👤 Documentos no perfil, depois de criar a viagem <small>Nelson</small></span>
+      <span class="idea">🛏️ Quantidade de hóspedes na hospedagem <small>Elba</small></span>
+      <span class="idea">🚗 Aluguel de carro como serviço, fora de Transporte <small>Elba</small></span>
+      <span class="idea">💬 Dica dentro de cada atração <small>Elba</small></span>
+      <span class="idea">✈️ PDF da agência com vários voos vira vários trechos <small>Vera</small></span>
+      <span class="idea">🛂 Aviso de validade do passaporte com 1 ano de antecedência <small>Vera</small></span>
+      <span class="idea">🏨 Hotéis e reservas guardados na viagem passada <small>Vera</small></span>
+      <span class="idea">💰 Orçamento: "Confortável" no meio e "Luxuoso" no topo <small>Vera</small></span>
+    </div>
+  </section>
+
+  <section id="proximos">
+    <div class="sec-head">
+      <div class="sec-icon">➡️</div>
+      <div><h2>Proposta de prioridade <em>para a próxima rodada</em></h2><p>Próximos ajustes</p></div>
+    </div>
+    <div class="prio">
+      <div class="pcol p0"><div class="h"><span class="b">P0</span><span>antes de testar de novo</span></div>
+        <ul>
+          <li>Corrigir os bugs de alta gravidade (recarregar, mudar data, Safari)</li>
+          <li>Renomear "Central" e testar o nome novo</li>
+          <li>Ordem cronológica no dia, com evento de hora marcada no lugar certo</li>
+          <li>Recusar sugestão de amigo</li>
+          <li>Rateio dizendo "você deve para fulano"</li>
+          <li>Atrações sugeridas com estrelas, faixa de preço e horário de funcionamento</li>
+          <li>Recordação com descrição de cada lugar, não só o nome</li>
+          <li>Campos que o voucher não preencheu em destaque, e exemplo que não pareça valor ("Digite o valor")</li>
+        </ul>
+      </div>
+      <div class="pcol p1"><div class="h"><span class="b">P1</span><span>melhora clara</span></div>
+        <ul>
+          <li>Abas do Roteiro sempre visíveis e "adicionar lugar" fixo no topo</li>
+          <li>Diferenciar "Sugestões" e "Dicas" (nome ou lugar)</li>
+          <li>Reordenar paradas do dia</li>
+          <li>"Quanto custou" no topo da viagem passada</li>
+          <li>Aviso de dia cheio para o ritmo escolhido</li>
+          <li>Conversor sem lançar gasto automático</li>
+        </ul>
+      </div>
+      <div class="pcol p2"><div class="h"><span class="b">P2</span><span>backlog</span></div>
+        <ul>
+          <li>Previsão do tempo</li>
+          <li>Moeda única / gasto por dia</li>
+          <li>Recordação mais curta e importação de fotos</li>
+          <li>Demais ideias do slide anterior</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Leitura da consultoria a partir da frequência e do impacto no fluxo. A ordem final é decisão do time.</p>
+  </section>
+
+  <section id="ressalvas">
+    <div class="sec-head">
+      <div class="sec-icon">⚠️</div>
+      <div><h2>Ressalvas</h2><p>Como ler estes resultados</p></div>
+    </div>
+    <div class="three" style="grid-template-columns:repeat(2,1fr)">
+      <div class="card"><span class="tag">Teste guiado</span><p>As tarefas foram narradas em sequência. Luis lembrou que responder na hora gera pressão: sozinho e sem pressa, alguns tropeços talvez não acontecessem. Por outro lado, a sequência pode ter escondido problemas de quem navega livremente.</p></div>
+      <div class="card"><span class="tag">Perfis diferentes</span><p>Nando é o cliente do Tairu. Nelson e Vera já usavam a versão anterior e notaram a diferença ("melhorou muito", Nelson; "ficou bem melhor", Vera). Bia pediu que a idade dela (61 anos) fosse considerada. Os números da matriz contam todos igualmente.</p></div>
+      <div class="card"><span class="tag">Protótipo mockado</span><p>Sem banco de dados nem correção automática. Parte da estranheza com e-mails, buscas e o traçado do mapa vem disso, e não do desenho.</p></div>
+      <div class="card"><span class="tag">Fontes</span><p>Transcrições e anotações do Gemini das sessões, incluindo a da Elba (19/nov, mesma versão do protótipo). O Emiliano tem transcrição só dos primeiros 30 min, e o resto vem das anotações. A Vera (30/nov) testou a mesma versão; a seção Documentos foi mostrada pela moderadora no fim, fora do roteiro, e o nome "Reservas" foi sugerido pela moderadora.</p></div>
+    </div>
+  </section>
+
+</div>
+
 <footer>
-  TAIRU · Diagnóstico Inicial e Ciclo de Validação de Produto, preparado por Adriana, Consultoria de Produto &amp; Estratégia.
+  TAIRU · Ciclo de Validação de 3 Meses, preparado por Adriana, Consultoria de Produto &amp; Estratégia.
 </footer>
+<script>
+  var sections = document.querySelectorAll('section[id]');
+  var links = document.querySelectorAll('.toc a');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        links.forEach(function(l){ l.classList.remove('active'); });
+        var active = document.querySelector('.toc a[href="#'+entry.target.id+'"]');
+        if(active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+  sections.forEach(function(s){ observer.observe(s); });
+</script>
 
 <script>
 (function(){
